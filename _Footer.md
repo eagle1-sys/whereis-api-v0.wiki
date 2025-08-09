@@ -1,1 +1,1 @@
-(C) 2025 Eagle1
+(C) 2025 [Eagle1](https://eg1.io/)
