@@ -1,4 +1,4 @@
-# Howto: Eagle1 whereis API Testing
+# Howto: Eagle1 whereis API testing
 
 ## Overview
 
