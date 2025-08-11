@@ -81,6 +81,7 @@ docker ps | grep whereis
 ```
 Look for `whereis-api-v0` and `pg-whereis` with `(healthy)` status.
 
+---
 
 ### 4. Test Local Deployment
 #### Resource Monitoring
