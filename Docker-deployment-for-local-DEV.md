@@ -3,13 +3,19 @@
 This guide outlines the local development deployment process using Docker, as implemented at Eagle1.
 
 ## Overview
-
 We use Docker to run the the following two containers. It just works, with minimal configuration changes.
-Example:
+
+**Example result:**
 ```
 local/whereis-api-v0:dev    Up 47 seconds (healthy)   0.0.0.0:8037->8037/tcp  whereis-api-v0
 postgres:latest             Up 4 minutes (healthy)    0.0.0.0:5432->5432/tcp  pg-whereis
 ```
+
+### Assume
+- We will start a fresh postgres database using the standard port `5432`
+- wereis-api service using port `8037`
+
+---
 
 ## Key Configurations
 You'll only need to set up 2 strong and unique passwords for
