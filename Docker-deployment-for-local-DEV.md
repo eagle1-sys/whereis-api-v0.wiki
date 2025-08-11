@@ -96,10 +96,10 @@ ab -n 1000 -c200 localhost:8037/v0/status/fdx-012301230123
 Example
 
 ```
-	Requests per second:    3276.28 [#/sec] (mean)
-	Time per request:       152.612 [ms] (mean)
-	Time per request:       0.305 [ms] (mean, across all concurrent requests)
-	Transfer rate:          1187.01 [Kbytes/sec] received
+Requests per second:    3346.18 [#/sec] (mean)
+Time per request:       149.424 [ms] (mean)
+Time per request:       0.299 [ms] (mean, across all concurrent requests)
+Transfer rate:          1212.34 [Kbytes/sec] received
 ```
 
 ### 5. Post-Deployment Configuration
