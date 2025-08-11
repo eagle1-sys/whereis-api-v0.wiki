@@ -43,13 +43,13 @@ make start
 
 Change these files
 ```
-docker-compose.yaml (postgres admin password)
+docker-compose.yaml
 	POSTGRES_PASSWORD: _CHANGEME_
 
-.env (pg-whereis database password)
+.env
 	DB_PASSWORD=_CHANGEME_
 
-whereis-db-init.sql (pg-whereis database password)
+whereis-db-init.sql
     CREATE USER whereis_user WITH PASSWORD '_CHANGEME_';
 ```
 
