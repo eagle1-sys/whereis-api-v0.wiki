@@ -1,14 +1,14 @@
-# Deployment process: 
+# Deployment process
 
-Keep it simple.
-We are sharing the exact process how we at Eagle1 is doing it. 
+- Keep it simple.
+- We are sharing the exact process how we at Eagle1 is doing it. 
 
 ## Deployment 1: DEV - Local with Docker
 
 ## Concepts
 
 1. Use most defaults to start two containers. 
-2. Minimal changes to the config. Just works
+2. Minimal changes to the config. It just works.
 ```
 Postgress admin
 	user: postgres
