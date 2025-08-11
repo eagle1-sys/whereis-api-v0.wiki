@@ -29,6 +29,8 @@ whereis database
 git clone https://github.com/eagle1-sys/whereis-api-v0
 
 cd whereis-api-v0
+
+git checkout jduan00-easy-deployment
 ```
 
 
