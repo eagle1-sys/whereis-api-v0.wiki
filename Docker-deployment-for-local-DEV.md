@@ -100,8 +100,9 @@ ab -n 1000 -c200 localhost:8037/v0/status/fdx-012301230123
 ### (6) Other work
 Edit `.env`
 - Setup API keys for FDX and SFEX
+- Need to deploy again with `make local`
 
-Run tests
+Deno tests
 ```
 deno task test
 ```
