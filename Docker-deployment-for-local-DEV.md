@@ -5,9 +5,11 @@ This guide outlines the local development deployment process using Docker, as im
 ## Overview
 
 We use Docker to run the the following two containers. It just works, with minimal configuration changes.
-
-- `whereis-api-v0` 
-- `pg-whereis`
+Example:
+```
+local/whereis-api-v0:dev    Up 47 seconds (healthy)   0.0.0.0:8037->8037/tcp  whereis-api-v0
+postgres:latest             Up 4 minutes (healthy)    0.0.0.0:5432->5432/tcp  pg-whereis
+```
 
 ## Key Configurations
 You'll only need to set up 2 strong and unique passwords for
@@ -69,12 +71,6 @@ Verify both containers are running and healthy:
 docker ps | grep whereis
 ```
 Look for `whereis-api-v0` and `pg-whereis` with `(healthy)` status.
-
-Example:
-```
-b74eb1ca7ef9   local/whereis-api-v0:dev    Up 47 seconds (healthy)   0.0.0.0:8037->8037/tcp  whereis-api-v0
-729ce66ad727   postgres:latest             Up 4 minutes (healthy)    0.0.0.0:5432->5432/tcp  pg-whereis
-```
 
 
 ### 4. Test Local Deployment
