@@ -93,8 +93,15 @@ docker stats
 Verify the API is responsive:
 ```bash
 curl -I http://localhost:8037/app-health
+
 curl http://localhost:8037/v0/status/fdx-012301230123
-curl "http://localhost:8037/v0/status/sfex-SF0123012301230?phonenum=0123"
+
+curl http://localhost:8037/v0/whereis/fdx-012301230123 \
+  --header 'Authorization: Bearer eagle1' | jq
+
+curl 'http://localhost:8037/v0/whereis/sfex-SF0123012301230?phonenum=0123' \
+  --header 'Authorization: Bearer eagle1' | jq
+
 ```
 
 #### Performance Benchmark (Optional)
