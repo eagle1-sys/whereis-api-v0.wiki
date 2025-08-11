@@ -36,6 +36,8 @@ git checkout jduan00-easy-deployment
 
 ### (2) Setup config files
 ```
+make help
+
 make start
 ```
 
