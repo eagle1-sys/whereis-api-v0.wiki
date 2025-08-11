@@ -9,7 +9,7 @@ We use Docker to run the the following two containers. It just works, with minim
 - `whereis-api-v0` 
 - `pg-whereis`
 
-### Key Configurations
+## Key Configurations
 You'll only need to set up 2 strong and unique passwords for
 
 1. Postgres admin user: `postgres`
