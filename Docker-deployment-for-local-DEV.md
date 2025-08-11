@@ -11,9 +11,12 @@ local/whereis-api-v0:dev    Up 47 seconds (healthy)   0.0.0.0:8037->8037/tcp  wh
 postgres:latest             Up 4 minutes (healthy)    0.0.0.0:5432->5432/tcp  pg-whereis
 ```
 
-### Assume
-- We will start a fresh postgres database using the standard port `5432`
-- wereis-api service using port `8037`
+### This process will
+- Initiate a new postgres database using the standard port `5432`
+- Initialize the postgres administrator user `postgress`
+- Create a table named `whereis`
+- Set up a `wereis-api-v0` service using port `8037`
+
 
 ---
 
