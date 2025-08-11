@@ -12,7 +12,7 @@
 ```
 Postgress admin
 	user: postgres
-	password: <pick one and remember it>
+	pass: <pick one and remember it>
 
 whereis database
 	user: whereis_user
