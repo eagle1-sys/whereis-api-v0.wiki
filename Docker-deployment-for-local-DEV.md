@@ -53,7 +53,7 @@ whereis-db-init.sql
     CREATE USER whereis_user WITH PASSWORD '_CHANGEME_';
 ```
 
-### (3) setup pg-whereis container and initial data
+### (3a) setup pg-whereis container and initial data
 ```shell
 docker compose up pg-whereis -d
 
@@ -62,7 +62,7 @@ docker ps | grep pg-whereis
 psql -h localhost -U postgres -f whereis-db-init.sql whereis
 ```
 
-### (4) build whereis-api container and run it
+### (3b) build whereis-api container and run it
 ```shell
 make local
 
@@ -74,7 +74,7 @@ b74eb1ca7ef9   local/whereis-api-v0:dev    Up 47 seconds (healthy)   0.0.0.0:803
 729ce66ad727   postgres:latest             Up 4 minutes (healthy)    0.0.0.0:5432->5432/tcp  pg-whereis
 ```
 
-### (5) Test
+### (4) Test and benchmark
 ```
 docker stats
 
@@ -101,7 +101,7 @@ ab -n 1000 -c200 localhost:8037/v0/status/fdx-012301230123
 ```
 
 
-### (6) Other work
+### (5) Other work
 Edit `.env`
 - Setup API keys for FDX and SFEX
 - Need to deploy again with `make local`
