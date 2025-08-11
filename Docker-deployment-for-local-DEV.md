@@ -53,7 +53,7 @@ whereis-db-init.sql
     CREATE USER whereis_user WITH PASSWORD '_CHANGEME_';
 ```
 
-### (3a) setup pg-whereis container and initial data
+### (3a) setup pg-whereis container and initialize data
 ```shell
 docker compose up pg-whereis -d
 
