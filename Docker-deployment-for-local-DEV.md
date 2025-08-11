@@ -14,7 +14,7 @@ postgres:latest             Up 4 minutes (healthy)    0.0.0.0:5432->5432/tcp  pg
 ### This process will
 - Initiate a new postgres database using the standard port `5432`
 - Initialize the postgres administrator user `postgress`
-- Create a table named `whereis`
+- Create a table named `whereis` with access enabled for `whereis_user`
 - Set up a `wereis-api-v0` service using port `8037`
 
 
