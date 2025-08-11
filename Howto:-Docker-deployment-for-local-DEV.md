@@ -1,5 +1,5 @@
 # Deployment Process (DEV - Local with Docker)
-This howto guide provides a step-by-step instructions to setup a local DEV environment using Docker, as utilized by the Eagle1 team. It is specifically designed for Mac and Linux users who have Docker installed.
+This step-by-step howto guide provides instructions on how to set up a local DEV environment using Docker. This process is what Eagle1 team uses. It is specifically designed for Mac and Linux users who have Docker installed.
 
 ## Overview
 We use Docker to run the the following two containers. It just works, with minimal configuration changes.
