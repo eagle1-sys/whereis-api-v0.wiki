@@ -52,8 +52,6 @@ docker compose up pg-whereis -d
 
 psql -h localhost -U postgres -f whereis-db-init.sql whereis
 
-docker ps | grep pg-whereis
-
 ```
 
 Then, build and start the `whereis-api-v0` container:
