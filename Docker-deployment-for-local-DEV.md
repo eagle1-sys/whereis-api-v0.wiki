@@ -103,6 +103,5 @@ Edit `.env`
 
 Run tests
 ```
-deno task check 
 deno task test
 ```
