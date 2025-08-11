@@ -1,112 +1,93 @@
-# Deployment process
+# Deployment Process (DEV - Local with Docker)
 
-- Keep it simple.
-- We are sharing the exact process how we at Eagle1 is doing it. 
+This guide outlines the local development deployment process using Docker, as implemented at Eagle1.
 
-## Deployment 1: DEV - Local with Docker
+## Overview
 
-## Concepts
+We use Docker to run the `whereis-api` and a PostgreSQL database in separate containers with minimal configuration changes.
 
-1. Use most defaults to start two containers. 
-2. Minimal changes to the config. It just works.
-```
-Postgress admin
-	user: postgres
-	pass: <pick one and remember it>
-
-whereis database
-	user: whereis_user
-	pass: <pick one and remember it>
-```
-
-3. Tweak later
-
+### Key Configurations
+You'll need to set up passwords for:
+- PostgreSQL admin (`postgres` user)
+- `whereis` database user (`whereis_user`)
+Choose strong, unique passwords for each.
 
 ## Steps
 
-### (1) Get code
-```
+### 1. Get the Code
+```bash
 git clone https://github.com/eagle1-sys/whereis-api-v0
-
 cd whereis-api-v0
-
 git checkout jduan00-easy-deployment
 ```
 
-
-### (2) Setup config files
+### 2. Configure Environment
+First, generate default config files by running `make start`. This command also brings up the `pg-whereis` container in the background.
+```bash
+make help # Optional: to see available make commands
+make start # Generates .env and docker-compose.yaml, starts pg-whereis
 ```
-make help
+Next, update the placeholder passwords in the following files. Replace `_CHANGEME_` with your chosen passwords.
 
-make start
 ```
+docker-compose.yaml:
+	POSTGRES_PASSWORD: <YOUR_POSTGRES_ADMIN_PASSWORD>
 
-Change these files
+.env:
+	DB_PASSWORD=<YOUR_WHEREIS_DB_PASSWORD>
+
+whereis-db-init.sql:
+				CREATE USER whereis_user WITH PASSWORD '<YOUR_WHEREIS_DB_PASSWORD>';
 ```
-docker-compose.yaml
-	POSTGRES_PASSWORD: _CHANGEME_
+*Note: The `whereis_user` password must match in both `.env` and `whereis-db-init.sql`.*
 
-.env
-	DB_PASSWORD=_CHANGEME_
-
-whereis-db-init.sql
-    CREATE USER whereis_user WITH PASSWORD '_CHANGEME_';
-```
-
-### (3a) setup pg-whereis container and initialize data
-```shell
-docker compose up pg-whereis -d
-
-docker ps | grep pg-whereis
-
+### 3. Initialize Database and Start API
+After the `pg-whereis` container is up (from `make start`), initialize the database schema and data:
+```bash
 psql -h localhost -U postgres -f whereis-db-init.sql whereis
 ```
-
-### (3b) build whereis-api container and run it
-```shell
+Then, build and start the `whereis-api` container:
+```bash
 make local
-
-docker ps | grep whereis
-
-(both should be healthy)
-
-b74eb1ca7ef9   local/whereis-api-v0:dev    Up 47 seconds (healthy)   0.0.0.0:8037->8037/tcp  whereis-api-v0
-729ce66ad727   postgres:latest             Up 4 minutes (healthy)    0.0.0.0:5432->5432/tcp  pg-whereis
 ```
 
-### (4) Test and benchmark
+Verify both containers are running and healthy:
+```bash
+docker ps
 ```
+Look for `whereis-api-v0` and `pg-whereis` with `(healthy)` status.
+
+### 4. Test Local Deployment
+#### Resource Monitoring
+Check container resource usage:
+```bash
 docker stats
-
-  CONTAINER ID   NAME             CPU %     MEM USAGE / LIMIT    MEM %     NET I/O           BLOCK I/O         PIDS 
-  2380d6d92d72   whereis-api-v0   0.00%     61.11MiB / 3.82GiB   1.56%     24.7kB / 5.94kB   5.48MB / 36.9kB   4 
-  fa87925ff3d1   pg-whereis       0.01%     47.3MiB / 3.82GiB    1.21%     46.2kB / 23.6kB   42.6MB / 60.6MB   7 
 ```
 
-```shell
+#### API Health & Sample Calls
+Verify the API is responsive:
+```bash
 curl -I http://localhost:8037/app-health
-
 curl http://localhost:8037/v0/status/fdx-012301230123
-
 curl "http://localhost:8037/v0/status/sfex-SF0123012301230?phonenum=0123"
 ```
 
-```
+#### Performance Benchmark (Optional)
+Test API performance using ApacheBench:
+```bash
 ab -n 1000 -c200 localhost:8037/v0/status/fdx-012301230123
-
-	Requests per second:    3276.28 [#/sec] (mean)
-	Time per request:       152.612 [ms] (mean)
-	Time per request:       0.305 [ms] (mean, across all concurrent requests)
-	Transfer rate:          1187.01 [Kbytes/sec] received
 ```
 
+### 5. Post-Deployment Configuration
+After initial setup, you might need to configure external API keys:
 
-### (5) Other work
-Edit `.env`
-- Setup API keys for FDX and SFEX
-- Need to deploy again with `make local`
+*   Edit `.env` to set up `FDX` and `SFEX` API keys.
+*   After changing `.env`, redeploy the API to apply changes:
+				```bash
+				make local
+				```
 
-Deno tests
-```
+Run Deno tests:
+```bash
 deno task test
 ```
