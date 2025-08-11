@@ -4,13 +4,16 @@ This guide outlines the local development deployment process using Docker, as im
 
 ## Overview
 
-We use Docker to run the `whereis-api` and a PostgreSQL database in separate containers with minimal configuration changes.
+We use Docker to run the the following two containers. It just works, with minimal configuration changes.
+
+- `whereis-api-v0` 
+- `pg-whereis`
 
 ### Key Configurations
 You'll only need to set up 2 strong and unique passwords for
 
 1. Postgres admin user: `postgres`
-2. `whereis` database user: `whereis_user`
+2. Database user: `whereis_user`
 
 
 ## Steps
@@ -18,7 +21,9 @@ You'll only need to set up 2 strong and unique passwords for
 ### 1. Get the Code
 ```bash
 git clone https://github.com/eagle1-sys/whereis-api-v0
+
 cd whereis-api-v0
+
 git checkout jduan00-easy-deployment
 ```
 
