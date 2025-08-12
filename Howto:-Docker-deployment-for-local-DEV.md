@@ -32,8 +32,6 @@ You'll only need to set up 2 strong and unique passwords for
 git clone https://github.com/eagle1-sys/whereis-api-v0
 
 cd whereis-api-v0
-
-git checkout jduan00-easy-deployment
 ```
 
 ### 2. Configure Environment
