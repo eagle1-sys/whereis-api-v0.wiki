@@ -131,3 +131,12 @@ Run Deno tests:
 ```bash
 deno task test
 ```
+
+To change the standard application port 8037 to something else, modify:
+```
+docker-compose.yaml
+    - 8037:8037
+
+Dockerfile
+   CMD ["serve", "--parallel", "--port", "8037", "--allow-net", "--allow-env", "--allow-read", "main/main.ts"]
+```
