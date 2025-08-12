@@ -69,11 +69,10 @@ Then, build and start the `whereis-api-v0` container:
 make local
 ```
 
-Verify both containers are running and healthy:
+Verify both `whereis-api-v0` and `pg-whereis are running with `(healthy)` status.
 ```bash
 docker ps
 ```
-Look for `whereis-api-v0` and `pg-whereis` with `(healthy)` status.
 
 ---
 
