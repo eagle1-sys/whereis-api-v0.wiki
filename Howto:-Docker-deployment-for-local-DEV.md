@@ -56,7 +56,7 @@ whereis-db-init.sql:
 
 
 ## Step 3: Initialize Database and Start whereis-api
-Start the `pg-whereis` container and initialize the database schema and data:
+### Start the `pg-whereis` container and initialize the database schema and data:
 ```bash
 docker compose up pg-whereis -d
 
@@ -64,12 +64,12 @@ psql -h localhost -U postgres -f whereis-db-init.sql whereis
 
 ```
 
-Then, build and start the `whereis-api-v0` container:
+### Then, build and start the `whereis-api-v0` container:
 ```bash
 make local
 ```
 
-Verify both `whereis-api-v0` and `pg-whereis are running with `(healthy)` status.
+### Verify both containers are running with `(healthy)` status.
 ```bash
 docker ps
 ```
