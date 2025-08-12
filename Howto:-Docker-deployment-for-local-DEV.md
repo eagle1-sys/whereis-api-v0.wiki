@@ -25,16 +25,14 @@ You'll only need to set up 2 strong and unique passwords for
 2. Database user: `whereis_user`
 
 
-## Steps
-
-### 1. Get the Code
+## Step 1: Get the Code
 ```bash
 git clone https://github.com/eagle1-sys/whereis-api-v0
 
 cd whereis-api-v0
 ```
 
-### 2. Configure Environment
+## Step 2: Configure Environment
 First, generate default config files by running `make start`. This command also brings up the `pg-whereis` container in the background.
 ```bash
 make help      # Optional: to see available make commands
@@ -57,7 +55,7 @@ whereis-db-init.sql:
 *Note: The `whereis_user` password must match in both `.env` and `whereis-db-init.sql`.*
 
 
-### 3. Initialize Database and Start whereis-api
+## Step 3: Initialize Database and Start whereis-api
 Start the `pg-whereis` container and initialize the database schema and data:
 ```bash
 docker compose up pg-whereis -d
@@ -73,30 +71,22 @@ make local
 
 Verify both containers are running and healthy:
 ```bash
-docker ps | grep whereis
+docker ps
 ```
 Look for `whereis-api-v0` and `pg-whereis` with `(healthy)` status.
 
 ---
 
-### 4. Test Local Deployment
-#### Resource Monitoring
-Check container resource usage:
-```bash
-docker stats
-```
+## Step 4: Test Local Deployment
 
-#### API Health & Sample Calls
-Verify the API is responsive:
+### API Health & Sample Calls
+
 ```bash
 curl -I http://localhost:8037/app-health
 
 curl http://localhost:8037/v0/status/fdx-012301230123
 
 curl http://localhost:8037/v0/whereis/fdx-012301230123 \
-  --header 'Authorization: Bearer eagle1' | jq
-
-curl 'http://localhost:8037/v0/whereis/sfex-SF0123012301230?phonenum=0123' \
   --header 'Authorization: Bearer eagle1' | jq
 
 ```
