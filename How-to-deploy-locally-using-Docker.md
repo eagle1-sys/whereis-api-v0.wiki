@@ -108,3 +108,5 @@ Execute Deno tests:
 ```bash
 deno task test
 ```
+
+## That is it. Good luck!
