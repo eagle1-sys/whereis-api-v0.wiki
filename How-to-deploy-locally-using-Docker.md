@@ -1,70 +1,42 @@
-# Deployment Process (DEV - Local with Docker)
-This step-by-step howto guide provides instructions on how to set up a local DEV environment using Docker. This process is what Eagle1 team uses. It is specifically designed for Mac and Linux users who have Docker installed.
+# Overview
+This step-by-step guide outlines how to set up a local development (DEV) environment for the `whereis-api-v0` project using Docker. Tailored for Mac and Linux users with Docker installed, this guide focuses on a fresh deployment and requires minimal initial configuration.
 
-## Overview
-We use Docker to run the the following two containers. It just works, with minimal configuration changes.
-
-**Example result:**
+**Resulting two running containers**
 ```
 local/whereis-api-v0:dev    Up 47 seconds (healthy)   0.0.0.0:8037->8037/tcp  whereis-api-v0
 postgres:latest             Up 4 minutes (healthy)    0.0.0.0:5432->5432/tcp  pg-whereis
 ```
 
 ### This process will
-- Initiate a new postgres database using the standard port `5432` and administrator user `postgress`
-- Create a table named `whereis` with access enabled for `whereis_user`
-- Set up a `wereis-api-v0` service using port `8037`
-- Create two test tracking numbers with demo data: `fdx-012301230123` and `sfex-SF0123012301230&phonenum=0123`
+- Start the `pg-whereis` database container on port `5432`.
+- Initialize the `whereis` database with `whereis_user` access.
+- Start the `whereis-api-v0` container on port `8037`.
+- Populate the database with two test tracking numbers: `fdx-012301230123` and `sfex-SF0123012301230&phonenum=0123`.
 
----
-
-## Key Configurations
-You'll only need to set up 2 strong and unique passwords for
-
-1. Postgres admin user: `postgres`
-2. Database user: `whereis_user`
-
-
-## Step 1: Get the Code
+## Step 1: Setup two containers
+### 1a) Get the code
 ```bash
 git clone https://github.com/eagle1-sys/whereis-api-v0
 
 cd whereis-api-v0
 ```
 
-## Step 2: Configure Environment
-First, generate default config files by running `make start`. This command also brings up the `pg-whereis` container in the background.
+### 1b) Generate default config files
 ```bash
 make help      # Optional: to see available make commands
 make start     # Generates config files
 ```
 
-Next, update the placeholder passwords in the following files. Replace `_CHANGEME_` with your chosen passwords.
-
-```
-docker-compose.yaml:
-	POSTGRES_PASSWORD: <YOUR_POSTGRES_ADMIN_PASSWORD>
-
-.env:
-	DB_PASSWORD=<YOUR_WHEREIS_DB_PASSWORD>
-
-whereis-db-init.sql:
-	CREATE USER whereis_user WITH PASSWORD '<YOUR_WHEREIS_DB_PASSWORD>';
-```
-
-*Note: The `whereis_user` password must match in both `.env` and `whereis-db-init.sql`.*
-
-
-## Step 3: Initialize Database and Start whereis-api
-### Start the `pg-whereis` container and initialize the database schema and data:
+### 1c) Initialize `pg-whereis` postgress container, and to create a database `whereis`
+Note: default passwords are set as `_CHANGEME_`
 ```bash
 docker compose up pg-whereis -d
 
 psql -h localhost -U postgres -f whereis-db-init.sql whereis
-
+Password for user postgres: `_CHANGEME_`
 ```
 
-### Then, build and start the `whereis-api-v0` container:
+### 1d) Build and start the `whereis-api-v0` container
 ```bash
 make local
 ```
@@ -76,9 +48,7 @@ docker ps
 
 ---
 
-## Step 4: Test Local Deployment
-
-### API Health & Sample Calls
+## Step 2: Test Local Deployment
 
 ```bash
 curl -I http://localhost:8037/app-health
@@ -105,8 +75,36 @@ Time per request:       0.299 [ms] (mean, across all concurrent requests)
 Transfer rate:          1212.34 [Kbytes/sec] received
 ```
 
-### 5. Post-Deployment Configuration
-After initial setup, you might need to configure external API keys:
+## Step 3: Post-Deployment Configuration
+
+### Change passwords 
+
+The default password is `_CHANGEME_`. Please pick two passwords:
+- postgress admin password for user `postgress`: admin_password
+- database `whereis` user password for user `whereis_user`: whereis_password
+
+For example:
+- postgress: admin0123
+- whereis_user: whereis0123
+
+```bash
+psql -h localhost -U postgres -c "ALTER USER postgres WITH PASSWORD 'admin0123';"
+Password for user postgres: _CHANGEME_
+
+psql -h localhost -U postgres -c "ALTER USER whereis_user WITH PASSWORD 'whereis0123';"
+Password for user postgres: admin0123
+
+```
+
+Edit .env and docker-compose.yaml to reflect the new passwords.
+*   After changing `.env`, redeploy the API to apply changes:
+```bash
+make local
+```
+
+
+
+### Configure external API keys
 
 *   Edit `.env` to set up `FDX` and `SFEX` API keys.
 *   After changing `.env`, redeploy the API to apply changes:
@@ -119,7 +117,8 @@ Run Deno tests:
 deno task test
 ```
 
-To change the standard application port 8037 to something else, modify:
+###  To change the standard application port 8037
+Modify these files, then `make local`
 ```
 docker-compose.yaml
     - 8037:8037
