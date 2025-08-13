@@ -99,8 +99,6 @@ Change the default database passwords (`_CHANGEME_`) for enhanced security.
 
     ```bash
     make local
-
-    docker compose up -d
     ```
 
 ### Configure External API Keys
