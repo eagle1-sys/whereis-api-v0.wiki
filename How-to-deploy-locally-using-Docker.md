@@ -81,19 +81,17 @@ Change the default database passwords (`_CHANGEME_`) for enhanced security.
 1.  **Update Database Passwords:**
     Execute these commands, replacing placeholders with your chosen strong passwords.
     ```bash
-    # Change postgres admin user password
+    # Change postgres admin user password; enter '_CHANGEME_' when prompted
     psql -h localhost -U postgres -c "ALTER USER postgres WITH PASSWORD 'YOUR_ADMIN_PASSWORD';"
-    # Enter '_CHANGEME_' when prompted for password
 
     # Change whereis_user password (requires YOUR_ADMIN_PASSWORD when prompted)
     psql -h localhost -U postgres -c "ALTER USER whereis_user WITH PASSWORD 'YOUR_WHEREIS_PASSWORD';"
     ```
 
-2.  **Update .env:**
+2.  **Update config files**
     Modify `.env` and `docker-compose.yaml` to reflect these new `POSTGRES_PASSWORD` and `WHEREIS_DB_PASSWORD` values.
 
 3.  **Redeploy whereis-api-v0 container:**
-    Apply changes by restarting the API container:
     ```bash
     make local
     ```
@@ -110,13 +108,3 @@ Execute Deno tests:
 ```bash
 deno task test
 ```
-
-### Change Application Port
-To modify the default application port (8037):
-
-1.  **Edit `docker-compose.yaml`:** Update the port mapping for the `whereis-api-v0` service (e.g., `- <NEW_PORT>:<NEW_PORT>`).
-2.  **Edit `Dockerfile`:** Change the `--port` argument in the `CMD` instruction (e.g., `"--port", "<NEW_PORT>"`) to match.
-3.  **Redeploy:** Apply changes:
-    ```bash
-    make local
-    ```
