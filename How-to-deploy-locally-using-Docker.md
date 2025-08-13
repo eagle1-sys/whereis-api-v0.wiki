@@ -8,7 +8,7 @@ local/whereis-api-v0:dev    Up 47 seconds (healthy)   0.0.0.0:8037->8037/tcp  wh
 postgres:latest             Up 4 minutes (healthy)    0.0.0.0:5432->5432/tcp  pg-whereis
 ```
 
-### This process will:
+### Quick-start
 - Start the PostgreSQL container on port **5432**.  
 - Create the **`whereis`** database and grant access to **`whereis_user`**.  
 - Start the **Whereis API** container on port **8037**.  
