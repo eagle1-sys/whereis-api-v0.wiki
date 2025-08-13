@@ -123,4 +123,6 @@ make local
 deno task test
 ```
 
+---
+
 That is it. Enjoy!
