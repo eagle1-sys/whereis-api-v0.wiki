@@ -12,7 +12,7 @@ postgres:latest             Up 4 minutes (healthy)    0.0.0.0:5432->5432/tcp  pg
 - Start the `pg-whereis` database container on port `5432`.
 - Initialize the `whereis` database with `whereis_user` access.
 - Start the `whereis-api-v0` container on port `8037`.
-- Populate the database with two test tracking numbers:
+- Populate the database with two _builtin_ sample tracking numbers:
   - `fdx-012301230123`
   - `sfex-SF0123012301230&phonenum=0123`
 
@@ -59,7 +59,7 @@ Verify application health and database connection. Expect a 200 OK status.
 curl -I http://localhost:8037/app-health
 ```
 
-Test the `status` API endpoint with a sample tracking ID.
+Test the `status` API endpoint with a _builtin_ sample tracking ID.
 ```bash
 curl http://localhost:8037/v0/status/fdx-012301230123
 ```
