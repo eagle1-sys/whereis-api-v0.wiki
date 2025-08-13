@@ -16,7 +16,7 @@ postgres:latest             Up 4 minutes (healthy)    0.0.0.0:5432->5432/tcp  pg
   - `fdx-012301230123`
   - `sfex-SF0123012301230&phonenum=0123`
 
-## Step 1: Setup
+# Step 1: Setup
 ### 1. Get the Code
 ```bash
 git clone https://github.com/eagle1-sys/whereis-api-v0
@@ -48,7 +48,7 @@ Confirm both containers are `(healthy)`.
 docker ps
 ```
 
-## Step 2: Test Local Deployment
+# Step 2: Test Local Deployment
 
 Verify the API is running and serving data with these commands:
 
@@ -74,7 +74,7 @@ Time per request:       0.299 [ms] (mean, across all concurrent requests)
 Transfer rate:          1212.34 [Kbytes/sec] received
 ```
 
-## Step 3: Post-Deployment Configuration
+# Step 3: Post-Deployment Configuration
 
 ### Secure Passwords
 Change the default database passwords (`_CHANGEME_`) for enhanced security.
