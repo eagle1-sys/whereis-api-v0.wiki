@@ -61,7 +61,7 @@ curl http://localhost:8037/v0/whereis/fdx-012301230123 --header 'Authorization: 
 #### Performance Benchmark (Optional)
 Benchmark API performance using ApacheBench:
 ```bash
-ab -n 1000 -c200 localhost:8037/v0/status/fdx-012301230123
+ab -n1000 -c200 localhost:8037/v0/status/fdx-012301230123
 ```
 
 Example Output:
