@@ -100,7 +100,7 @@ Change the default database passwords (`_CHANGEME_`) for enhanced security.
 
 2.  **Update config files**
 
-    Modify `.env` and `docker-compose.yaml` to reflect these new `POSTGRES_PASSWORD` and `WHEREIS_DB_PASSWORD` values.
+    Modify `.env` and `docker-compose.yaml` to reflect these new `POSTGRES_PASSWORD` and `DB_PASSWORD` values.
 
 3.  **Redeploy whereis-api-v0 container**
 
