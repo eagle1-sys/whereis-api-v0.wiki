@@ -37,7 +37,7 @@ Starts `pg-whereis` and creates the `whereis` database (default password: `_CHAN
 docker compose up pg-whereis -d
 
 PGPASSWORD='_CHANGEME_' psql --host=localhost --username=postgres --dbname=whereis \
-   -f config/init-whereis-db.sql
+   -f config/create-whereis-db.sql
 ```
 
 ### 4. Build and Start API Container
