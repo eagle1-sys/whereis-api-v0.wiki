@@ -32,10 +32,14 @@ make start
 ```
 
 ### 3. Initialize Database Container
-Starts `pg-whereis` and creates the `whereis` database (default password: `_CHANGEME_`).
+
+Starts container `pg-whereis`
 ```bash
 docker compose up pg-whereis -d
+```
 
+Creates the database `whereis` (default password: `_CHANGEME_`)
+```bash
 PGPASSWORD='_CHANGEME_' psql --host=localhost --username=postgres --dbname=whereis \
    -f config/create-whereis-db.sql
 ```
