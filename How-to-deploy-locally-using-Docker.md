@@ -94,7 +94,7 @@ Change the default database passwords (`_CHANGEME_`) for enhanced security.
     PGPASSWORD='_CHANGEME_' psql -h localhost -U postgres -c "ALTER USER postgres WITH PASSWORD 'YOUR_SUPERUSER_PASSWORD';"
 
 
-    # Change whereis_user password, enter YOUR_SUPERUSER_PASSWORD when prompted
+    # Change whereis_user password; enter YOUR_SUPERUSER_PASSWORD when prompted
     psql -h localhost -U postgres -c "ALTER USER whereis_user WITH PASSWORD 'YOUR_WHEREIS_PASSWORD';"
     ```
 
