@@ -90,12 +90,13 @@ Change the default database passwords (`_CHANGEME_`) for enhanced security.
     Execute these commands, replacing placeholders with your chosen strong passwords.
     
     ```bash
+    # Change whereis_user password
+    PGPASSWORD='_CHANGEME_' psql -h localhost -U postgres -c "ALTER USER whereis_user WITH PASSWORD 'YOUR_DB_PASSWORD';"
+
+
     # Change postgres superuser password
     PGPASSWORD='_CHANGEME_' psql -h localhost -U postgres -c "ALTER USER postgres WITH PASSWORD 'YOUR_POSTGRES_PASSWORD';"
-
-
-    # Change whereis_user password; enter YOUR_POSTGRES_PASSWORD when prompted
-    psql -h localhost -U postgres -c "ALTER USER whereis_user WITH PASSWORD 'YOUR_DB_PASSWORD';"
+    
     ```
 
 2.  **Update config files**
