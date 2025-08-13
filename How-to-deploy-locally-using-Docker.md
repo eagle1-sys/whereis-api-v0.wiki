@@ -85,7 +85,8 @@ Transfer rate:          1212.34 [Kbytes/sec] received
 ### Secure Passwords
 Change the default database passwords (`_CHANGEME_`) for enhanced security.
 
-1.  **Update Database Passwords:**
+1.  **Change database passwords**
+
     Execute these commands, replacing placeholders with your chosen strong passwords.
     ```bash
     # Change postgres admin user password; enter '_CHANGEME_' when prompted
@@ -96,9 +97,11 @@ Change the default database passwords (`_CHANGEME_`) for enhanced security.
     ```
 
 2.  **Update config files**
+
     Modify `.env` and `docker-compose.yaml` to reflect these new `POSTGRES_PASSWORD` and `WHEREIS_DB_PASSWORD` values.
 
-3.  **Redeploy whereis-api-v0 container:**
+3.  **Redeploy whereis-api-v0 container**
+
     ```bash
     make local
     ```
