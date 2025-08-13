@@ -51,7 +51,6 @@ make local
 
 ---
 
-{{REWRITTEN_CODE}}
 ## Step 2: Verify Local Deployment
 
 Verify application health and database connection. Expect a 200 OK status.
