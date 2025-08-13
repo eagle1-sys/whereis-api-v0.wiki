@@ -61,6 +61,7 @@ curl -I http://localhost:8037/app-health
 Check a demo tracking_id
 ```bash
 curl http://localhost:8037/v0/status/fdx-012301230123
+```
 
 Check `whereis` API with test key `eagle1`
 ```bash
