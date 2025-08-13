@@ -52,7 +52,7 @@ docker ps
 
 ---
 
-## Step 2: Test Local Deployment
+## Step 2: Verify Local Deployment
 
 Verify the API is running and serving data with these commands:
 
