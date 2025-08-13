@@ -51,19 +51,20 @@ make local
 
 ---
 
+{{REWRITTEN_CODE}}
 ## Step 2: Verify Local Deployment
 
-Verify the application is running with active connection to the database
+Verify application health and database connection. Expect a 200 OK status.
 ```bash
 curl -I http://localhost:8037/app-health
 ```
 
-Check a demo tracking_id
+Test the `status` API endpoint with a sample tracking ID.
 ```bash
 curl http://localhost:8037/v0/status/fdx-012301230123
 ```
 
-Check `whereis` API with test key `eagle1`
+Test the `whereis` API, including an authorization header. Use test key `eagle1` to ensure authenticated requests are handled.
 ```bash
 curl http://localhost:8037/v0/whereis/fdx-012301230123 --header 'Authorization: Bearer eagle1'
 ```
