@@ -81,14 +81,14 @@ Transfer rate:          1212.34 [Kbytes/sec] received
 Change the default database passwords (`_CHANGEME_`) for enhanced security.
 
 1.  **Change database passwords**
-
-    Execute these commands, replacing placeholders with your chosen strong passwords.
     
+    Change whereis_user password, replacing the placeholder with your chosen password:
     ```bash
-    # Change whereis_user password
-    docker exec -it pg-whereis psql -U postgres -c "ALTER USER whereis_user WITH PASSWORD 'YOUR_DB_PASSWORD';" 
+    docker exec -it pg-whereis psql -U postgres -c "ALTER USER whereis_user WITH PASSWORD 'YOUR_DB_PASSWORD';"
+    ```
 
-    # Change postgres superuser password
+    Change postgres superuser password, replacing the placeholder with your chosen password:
+    ```bash
     docker exec -it pg-whereis psql -U postgres -c "ALTER USER postgres WITH PASSWORD 'YOUR_POSTGRES_PASSWORD';"
     ```
 
