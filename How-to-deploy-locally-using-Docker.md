@@ -9,6 +9,13 @@ This guide details how to establish a local development (DEV) environment for th
   - `fdx-012301230123`  
   - `sfex-SF0123012301230&phonenum=0123`
 
+You'll have two healthy containers:
+
+```
+local/whereis-api-v0:dev    Up 47 seconds (healthy)   0.0.0.0:8037->8037/tcp  whereis-api-v0
+postgres:latest             Up 4 minutes (healthy)    0.0.0.0:5432->5432/tcp  pg-whereis
+```
+
 ---
 
 ## Step 1: Setup two containers
