@@ -57,12 +57,12 @@ Verify application health and database connection. Expect a 200 OK status.
 curl -I http://localhost:8037/app-health
 ```
 
-Test the `status` API endpoint with a built-in sample tracking ID.
+Test the **status API** with a built-in sample tracking ID.
 ```bash
 curl http://localhost:8037/v0/status/fdx-012301230123
 ```
 
-Test the `whereis` API, including an authorization header. Use test key `eagle1` to ensure authenticated requests are handled.
+Test the **whereis API** with an authorization header. Use test key `eagle1` to ensure authenticated requests are handled.
 ```bash
 curl http://localhost:8037/v0/whereis/fdx-012301230123 --header 'Authorization: Bearer eagle1'
 ```
