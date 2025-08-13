@@ -123,4 +123,4 @@ make local
 deno task test
 ```
 
-### That is it. Enjoy!
+That is it. Enjoy!
