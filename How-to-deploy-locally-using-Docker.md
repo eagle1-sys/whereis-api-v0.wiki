@@ -109,4 +109,4 @@ Execute Deno tests:
 deno task test
 ```
 
-### That is it. Good luck!
+### That is it. Enjoy!
