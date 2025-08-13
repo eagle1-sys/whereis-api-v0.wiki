@@ -37,7 +37,7 @@ Starts `pg-whereis` and creates the `whereis` database (default password: `_CHAN
 docker compose up pg-whereis -d
 
 psql -h localhost -U postgres -f whereis-db-init.sql whereis
-# Enter '_CHANGEME_' when prompted for password
+  # Enter _CHANGEME_ when prompted for password
 ```
 
 ### 4. Build and Start API Container
@@ -89,13 +89,15 @@ Change the default database passwords (`_CHANGEME_`) for enhanced security.
 1.  **Change database passwords**
 
     Execute these commands, replacing placeholders with your chosen strong passwords.
-    ```bash
+    
+```bash
     # Change postgres admin user password; enter '_CHANGEME_' when prompted
     psql -h localhost -U postgres -c "ALTER USER postgres WITH PASSWORD 'YOUR_ADMIN_PASSWORD';"
 
+
     # Change whereis_user password (requires YOUR_ADMIN_PASSWORD when prompted)
     psql -h localhost -U postgres -c "ALTER USER whereis_user WITH PASSWORD 'YOUR_WHEREIS_PASSWORD';"
-    ```
+```
 
 2.  **Update config files**
 
