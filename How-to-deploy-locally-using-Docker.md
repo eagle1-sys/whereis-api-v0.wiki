@@ -11,7 +11,9 @@ postgres:latest             Up 4 minutes (healthy)    0.0.0.0:5432->5432/tcp  pg
 - Start the `pg-whereis` database container on port `5432`.
 - Initialize the `whereis` database with `whereis_user` access.
 - Start the `whereis-api-v0` container on port `8037`.
-- Populate the database with two test tracking numbers: `fdx-012301230123` and `sfex-SF0123012301230&phonenum=0123`.
+- Populate the database with two test tracking numbers:
+  - `fdx-012301230123`
+  - `sfex-SF0123012301230&phonenum=0123`
 
 ## Step 1: Setup
 ### 1. Get the Code
@@ -29,6 +31,7 @@ make start # Generates default .env and docker-compose.yaml
 Starts `pg-whereis` and creates the `whereis` database (default password: `_CHANGEME_`).
 ```bash
 docker compose up pg-whereis -d
+
 psql -h localhost -U postgres -f whereis-db-init.sql whereis
 # Enter '_CHANGEME_' when prompted for password
 ```
@@ -52,7 +55,9 @@ Verify the API is running and serving data with these commands:
 
 ```bash
 curl -I http://localhost:8037/app-health
+
 curl http://localhost:8037/v0/status/fdx-012301230123
+
 curl http://localhost:8037/v0/whereis/fdx-012301230123 --header 'Authorization: Bearer eagle1'
 ```
 
