@@ -109,8 +109,8 @@ After modification, redeploy the API:
 make local
 ```
 
-### Run Tests
-Execute Deno tests:
+### Run Deno Tests
+
 ```bash
 deno task test
 ```
