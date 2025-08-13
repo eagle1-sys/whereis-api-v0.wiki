@@ -44,12 +44,6 @@ PGPASSWORD='_CHANGEME_' psql --host=localhost --username=postgres --dbname=where
 make local
 ```
 
-### 5. Verify Containers
-Confirm both containers are `(healthy)`.
-```bash
-docker ps
-```
-
 ---
 
 ## Step 2: Verify Local Deployment
