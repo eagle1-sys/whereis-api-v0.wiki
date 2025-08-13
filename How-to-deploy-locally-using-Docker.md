@@ -28,7 +28,7 @@ cd whereis-api-v0
 
 ### 2. Generate Configuration
 ```bash
-make start # Generates default .env and docker-compose.yaml
+make start
 ```
 
 ### 3. Initialize Database Container
