@@ -43,7 +43,7 @@ PGPASSWORD='_CHANGEME_' psql --host=localhost --username=postgres --dbname=where
    -f config/create-whereis-db.sql
 ```
 
-### 4. Build and Start API Container
+### 4. Build and Start API Service Container
 ```bash
 make local
 ```
