@@ -1,7 +1,7 @@
 # Overview
 This step-by-step guide outlines how to set up a local development (DEV) environment for the `whereis-api-v0` project using Docker. Tailored for Mac and Linux users with Docker installed, this guide focuses on a fresh deployment and requires minimal initial configuration.
 
-**Resulting two running containers**
+Resulting two running containers:
 ```
 local/whereis-api-v0:dev    Up 47 seconds (healthy)   0.0.0.0:8037->8037/tcp  whereis-api-v0
 postgres:latest             Up 4 minutes (healthy)    0.0.0.0:5432->5432/tcp  pg-whereis
