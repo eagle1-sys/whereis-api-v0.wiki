@@ -16,6 +16,7 @@ postgres:latest             Up 4 minutes (healthy)    0.0.0.0:5432->5432/tcp  pg
   - `fdx-012301230123`
   - `sfex-SF0123012301230&phonenum=0123`
 
+---
 
 ## Step 1: Setup two containers
 ### 1. Get the Code
@@ -49,6 +50,7 @@ Confirm both containers are `(healthy)`.
 docker ps
 ```
 
+---
 
 ## Step 2: Test Local Deployment
 
@@ -76,6 +78,7 @@ Time per request:       0.299 [ms] (mean, across all concurrent requests)
 Transfer rate:          1212.34 [Kbytes/sec] received
 ```
 
+---
 
 ## Step 3: Post-Deployment Configuration
 
