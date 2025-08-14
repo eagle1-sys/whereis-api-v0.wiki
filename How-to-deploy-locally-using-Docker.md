@@ -12,8 +12,8 @@ This guide details how to establish a local development (DEV) environment for th
 You'll have two healthy containers:
 
 ```
-local/whereis-api-v0:dev    Up 47 seconds (healthy)   0.0.0.0:8037->8037/tcp  whereis-api-v0
-postgres:latest             Up 4 minutes (healthy)    0.0.0.0:5432->5432/tcp  pg-whereis
+local/whereis-api-v0:dev     (healthy)   0.0.0.0:8037->8037/tcp  whereis-api-v0
+postgres:latest              (healthy)   0.0.0.0:5432->5432/tcp  pg-whereis
 ```
 
 ---
