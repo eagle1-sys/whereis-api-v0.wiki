@@ -27,7 +27,7 @@ cd whereis-api-v0
 
 ### 2. Generate Configuration, build docker image, and start services 
 ```bash
-make start
+make whereis
 ```
 
 Optional
