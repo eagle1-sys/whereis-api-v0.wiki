@@ -84,7 +84,7 @@ Dockerfile (rarely modified)
 docker-compose.yaml (most likely to be modified)
     - APP_PORT
     - APP_ENV
-    - Database configuration (including passwords)
+    - Database configuration, including passwords
     - Test URL
     - Miscellaneous
 
