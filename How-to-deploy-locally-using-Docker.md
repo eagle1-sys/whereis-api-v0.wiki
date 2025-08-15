@@ -27,8 +27,12 @@ cd whereis-api-v0
 
 ### 2. Generate Configuration, build docker image, and start services 
 ```bash
-make help
 make start
+```
+
+Optional
+```bash
+make help
 ```
 
 ---
@@ -85,19 +89,21 @@ Change the default database passwords (`_CHANGEME_`) for enhanced security.
 
 2.  **Update config files**
 
-    Modify `.env` and `docker-compose.yaml` to reflect these new `POSTGRES_PASSWORD` and `DB_PASSWORD` values.
+    Modify `docker-compose.yaml` to reflect these new `POSTGRES_PASSWORD` and `DB_PASSWORD` values.
 
 3.  **Redeploy both containers**
 
     ```bash
-    make local
+    make up
     ```
 
 ### Configure External API Keys
-Edit the `.env` file to set your `FDX` and `SFEX` API keys.
+Edit the `source-api-keys.env` file to set e.g. `FDX` and `SFEX` API keys.
+
 After modification, redeploy the API:
+
 ```bash
-make local
+make up
 ```
 
 ### Run Deno Tests
