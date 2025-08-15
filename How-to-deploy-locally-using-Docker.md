@@ -72,6 +72,25 @@ Transfer rate:          1212.34 [Kbytes/sec] received
 
 ## Step 3: Post-Deployment Configuration
 
+### Configuration files
+```
+config.ts
+    - Application default configuration
+
+Dockerfile
+    - APP_PORT
+
+docker-compose.yaml
+    - APP_PORT
+    - APP_ENV
+    - Database configuration (including passwords)
+    - Test URL
+    - Miscellaneous
+
+source-api-keys.env
+    - Logistics source API keys
+```
+
 ### Secure Passwords
 Change the default database passwords (`_CHANGEME_`) for enhanced security.
 
@@ -94,7 +113,7 @@ Change the default database passwords (`_CHANGEME_`) for enhanced security.
 3.  **Redeploy both containers**
 
     ```bash
-    make restart
+    make update
     ```
 
 ### Configure External API Keys
@@ -103,7 +122,7 @@ Edit the `source-api-keys.env` file to set e.g. `FDX` and `SFEX` API keys.
 After modification, redeploy the API:
 
 ```bash
-make restart
+make update
 ```
 
 ### Run Deno Tests
