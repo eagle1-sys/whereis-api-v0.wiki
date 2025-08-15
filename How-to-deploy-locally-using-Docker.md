@@ -74,7 +74,7 @@ Transfer rate:          1212.34 [Kbytes/sec] received
 
 ### Configuration files
 ```
-config.ts
+config.ts (do not modify)
     - Application default configuration
 
 Dockerfile
