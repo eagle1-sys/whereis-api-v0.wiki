@@ -25,27 +25,14 @@ git clone https://github.com/eagle1-sys/whereis-api-v0
 cd whereis-api-v0
 ```
 
-### 2. Generate Configuration
+### 2. Generate Configuration, build docker image, and start services 
 ```bash
 make start
 ```
 
-### 3. Initialize Database Container
-
-Starts **pg-whereis** container
+Optional
 ```bash
-docker compose up pg-whereis -d
-```
-
-Creates the **whereis** database, with default password `_CHANGEME_`
-```bash
-PGPASSWORD='_CHANGEME_' psql --host=localhost --username=postgres --dbname=whereis \
-   -f config/create-whereis-db.sql
-```
-
-### 4. Build and Start API Service Container
-```bash
-make local
+make help
 ```
 
 ---
@@ -102,19 +89,21 @@ Change the default database passwords (`_CHANGEME_`) for enhanced security.
 
 2.  **Update config files**
 
-    Modify `.env` and `docker-compose.yaml` to reflect these new `POSTGRES_PASSWORD` and `DB_PASSWORD` values.
+    Modify `docker-compose.yaml` to reflect these new `POSTGRES_PASSWORD` and `DB_PASSWORD` values.
 
 3.  **Redeploy both containers**
 
     ```bash
-    make local
+    make up
     ```
 
 ### Configure External API Keys
-Edit the `.env` file to set your `FDX` and `SFEX` API keys.
+Edit the `source-api-keys.env` file to set e.g. `FDX` and `SFEX` API keys.
+
 After modification, redeploy the API:
+
 ```bash
-make local
+make up
 ```
 
 ### Run Deno Tests
