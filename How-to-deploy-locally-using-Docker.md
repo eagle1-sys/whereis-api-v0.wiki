@@ -77,17 +77,17 @@ Transfer rate:          1212.34 [Kbytes/sec] received
 config.ts (do not modify)
     - Application default configuration
 
-Dockerfile
+Dockerfile (rarely modified)
     - APP_PORT
 
-docker-compose.yaml
+docker-compose.yaml (most likely to be modified)
     - APP_PORT
     - APP_ENV
     - Database configuration (including passwords)
     - Test URL
     - Miscellaneous
 
-source-api-keys.env
+source-api-keys.env (needs modification)
     - Logistics source API keys
 ```
 
