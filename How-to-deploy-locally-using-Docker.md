@@ -25,27 +25,10 @@ git clone https://github.com/eagle1-sys/whereis-api-v0
 cd whereis-api-v0
 ```
 
-### 2. Generate Configuration
+### 2. Generate Configuration, build docker image, and start services 
 ```bash
+make help
 make start
-```
-
-### 3. Initialize Database Container
-
-Starts **pg-whereis** container
-```bash
-docker compose up pg-whereis -d
-```
-
-Creates the **whereis** database, with default password `_CHANGEME_`
-```bash
-PGPASSWORD='_CHANGEME_' psql --host=localhost --username=postgres --dbname=whereis \
-   -f config/create-whereis-db.sql
-```
-
-### 4. Build and Start API Service Container
-```bash
-make local
 ```
 
 ---
