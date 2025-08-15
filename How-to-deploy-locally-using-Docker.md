@@ -94,7 +94,7 @@ Change the default database passwords (`_CHANGEME_`) for enhanced security.
 3.  **Redeploy both containers**
 
     ```bash
-    make up
+    make restart
     ```
 
 ### Configure External API Keys
@@ -103,7 +103,7 @@ Edit the `source-api-keys.env` file to set e.g. `FDX` and `SFEX` API keys.
 After modification, redeploy the API:
 
 ```bash
-make up
+make restart
 ```
 
 ### Run Deno Tests
