@@ -1,7 +1,7 @@
 # Overview
 This guide details how to establish a local development (DEV) environment for the `whereis-api-v0` project using Docker containers. Designed for developers using Mac and Linux with Docker already installed, this guide focuses on a fresh deployment, requiring minimal initial setup. It just works.
 
-### Quick-start
+### Quickstart
 - Start the PostgreSQL container on port **5432**.  
 - Create the **whereis** database and grant access to **`whereis_user`**.  
 - Start the **Whereis API** container on port **8037**.  
