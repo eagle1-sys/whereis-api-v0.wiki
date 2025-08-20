@@ -129,7 +129,7 @@ make update
 ### Run Deno Tests
 
 ```bash
-deno task test
+make test
 ```
 
 ---
