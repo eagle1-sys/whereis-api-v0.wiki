@@ -99,12 +99,12 @@ Change the default database passwords (`_CHANGEME_`) for enhanced security.
     
     Change whereis_user password, replacing the placeholder with your chosen password:
     ```bash
-    docker exec -it pg-whereis psql -U postgres -c "ALTER USER whereis_user WITH PASSWORD 'YOUR_DB_PASSWORD';"
+    docker exec -it whereis-postgres psql -U postgres -c "ALTER USER whereis_user WITH PASSWORD 'YOUR_DB_PASSWORD';"
     ```
 
     Change postgres superuser password, replacing the placeholder with your chosen password:
     ```bash
-    docker exec -it pg-whereis psql -U postgres -c "ALTER USER postgres WITH PASSWORD 'YOUR_POSTGRES_PASSWORD';"
+    docker exec -it whereis-postgres psql -U postgres -c "ALTER USER postgres WITH PASSWORD 'YOUR_POSTGRES_PASSWORD';"
     ```
 
 2.  **Update config files**
