@@ -7,7 +7,7 @@ This guide details how to establish a local development (DEV) environment for th
 - Start the **Whereis API** container on port **8037**.  
 - Preload the database with two built‑in sample tracking numbers:  
   - `eg1-012301230123`  
-  - `eg1-123412341234&phonenum=1234`
+  - `eg1-123412341234`
 
 You'll have two healthy containers:
 
