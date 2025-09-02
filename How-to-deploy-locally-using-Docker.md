@@ -133,6 +133,11 @@ docker exec whereis-postgres psql -U postgres -d whereis -c \
     VALUES ('sk-MYSECRETEKEY', 'ui_app');"
 ```
 
+Modify **docker-compose.yaml**
+```
+WHEREIS_API_KEY: sk-MYSECRETEKEY
+```
+
 After modification, redeploy the API:
 
 ```bash
