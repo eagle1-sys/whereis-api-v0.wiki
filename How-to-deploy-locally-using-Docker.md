@@ -5,8 +5,8 @@ This guide details how to establish a local development (DEV) environment for th
 - Start the PostgreSQL container on port **5432**.  
 - Create the **whereis** database and grant access to **`whereis_user`**.  
 - Start the **Whereis API** container on port **8037**.  
-- Preload the database with two built‑in sample tracking numbers:  
-  - `eg1-012301230123`  
+- Preload the database with two built‑in sample tracking numbers:
+  - `eg1-012301230123`
   - `eg1-123412341234`
 
 You'll have two healthy containers:
@@ -117,8 +117,21 @@ Change the default database passwords (`_CHANGEME_`) for enhanced security.
     make update
     ```
 
-### Configure External API Keys
-Edit the `source-api-keys.env` file to set e.g. `FDX` and `SFEX` API keys.
+### Configure API Keys
+
+There are two types of API keys:
+
+1. **SOURCE_API_KEY:** Required to access the logistics sources, such as FedEx. You must obtain these keys directly from the sources. Edit the `source-api-keys.env` file to set e.g. `FDX` and `SFEX` API keys.
+
+2. **WHEREIS_API_KEY:** These keys are used to access the whereis API. You can create any unique keys to use. By default, `eagle1` is the demo key for accessing the two preloaded sample tracking numbers.
+
+To create a new whereis_api_key (replace the placeholder)
+
+```
+docker exec whereis-postgres psql -U postgres -d whereis -c \
+    "INSERT INTO whereis_schema.tokens (id, user_id)
+    VALUES ('sk-MYSECRETEKEY', 'ui_app');"
+```
 
 After modification, redeploy the API:
 
