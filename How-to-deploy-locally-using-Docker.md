@@ -123,7 +123,7 @@ There are two types of API keys:
 
 1. **SOURCE_API_KEY:** Required to access the logistics sources, such as FedEx. You must obtain these keys directly from the sources. Edit the `source-api-keys.env` file to set e.g. `FDX` and `SFEX` API keys.
 
-2. **WHEREIS_API_KEY:** These keys are used to access the whereis API. You can create any unique keys to use. By default, `eagle1` is the demo key for accessing the two preloaded sample tracking numbers.
+2. **WHEREIS_API_KEY:** These keys are used to access the your own whereis API serivce. You can create any unique keys to use. By default, `eagle1` is the demo key for accessing the two preloaded sample tracking numbers.
 
 To create a new whereis_api_key to retrieve real tracking numbers, replace the placeholder `sk-MYSECRETEKEY`.
 
@@ -155,7 +155,6 @@ make test
 curl http://localhost:8037/v0/whereis/fdx-123412341234 \
      --header 'Authorization: Bearer sk-MYSECRETEKEY'
 ```
-
 
 
 That is it. Enjoy!
