@@ -125,7 +125,7 @@ There are two types of API keys:
 
 2. **WHEREIS_API_KEY:** These keys are used to access the whereis API. You can create any unique keys to use. By default, `eagle1` is the demo key for accessing the two preloaded sample tracking numbers.
 
-To create a new whereis_api_key to retrieve real tracking numbers, replace the placeholder.
+To create a new whereis_api_key to retrieve real tracking numbers, replace the placeholder `sk-MYSECRETEKEY`.
 
 ```bash
 docker exec whereis-postgres psql -U postgres -d whereis -c \
@@ -139,7 +139,10 @@ After modification, redeploy the API:
 make update
 ```
 
-### Run Deno Tests
+---
+
+## Testing
+Built-in test
 
 ```bash
 make test
@@ -151,6 +154,6 @@ make test
 curl http://localhost:8037/v0/whereis/fdx-123412341234 --header 'Authorization: Bearer sk-MYSECRETEKEY'
 ```
 
----
+
 
 That is it. Enjoy!
