@@ -142,7 +142,6 @@ make update
 ---
 
 ## Testing
-Built-in test
 
 ```bash
 make test
