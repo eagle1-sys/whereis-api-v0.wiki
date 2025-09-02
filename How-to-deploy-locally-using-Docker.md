@@ -86,8 +86,8 @@ Dockerfile (rarely modified)
 docker-compose.yaml (most likely to be modified)
     - APP_PORT
     - APP_ENV
+    - WHEREIS_API_KEY
     - Database configuration, including passwords
-    - whereis API URL
     - Miscellaneous
 
 source-api-keys.env (needs modification)
