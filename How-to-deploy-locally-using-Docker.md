@@ -87,7 +87,7 @@ docker-compose.yaml (most likely to be modified)
     - APP_PORT
     - APP_ENV
     - Database configuration, including passwords
-    - Test URL
+    - whereis API URL
     - Miscellaneous
 
 source-api-keys.env (needs modification)
