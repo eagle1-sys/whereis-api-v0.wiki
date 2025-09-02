@@ -145,7 +145,7 @@ make update
 make test
 ```
 
-### Example: Access real tracking numbers
+### Access real tracking numbers as an example
 
 ```bash
 curl http://localhost:8037/v0/whereis/fdx-123412341234 --header 'Authorization: Bearer sk-MYSECRETEKEY'
