@@ -1,7 +1,8 @@
 # Overview
 This guide details how to establish a local development (DEV) environment for the `whereis-api-v0` project using Docker containers. Designed for developers using Mac and Linux with Docker already installed, this guide focuses on a fresh deployment, requiring minimal initial setup. It just works.
 
-### Quickstart
+
+## Quickstart
 - Start the PostgreSQL container on port **5432**.  
 - Create the **whereis** database and grant access to **`whereis_user`**.  
 - Start the **Whereis API** container on port **8037**.  
@@ -20,13 +21,14 @@ postgres               Up ... (healthy)   0.0.0.0:5432->5432/tcp   pg-whereis
 ---
 
 ## Step 1: Setup two containers
-### 1. Get the Code
+
+### 1. Get the code
 ```bash
 git clone https://github.com/eagle1-sys/whereis-api-v0
 cd whereis-api-v0
 ```
 
-### 2. Generate Configuration, build docker image, and start services 
+### 2. Generate configuration, build docker image, and start services 
 ```bash
 make whereis
 ```
@@ -38,7 +40,7 @@ make help
 
 ---
 
-## Step 2: Verify Local Deployment
+## Step 2: Verify local deployment
 
 Verify application health and database connection. Expect a 200 OK status.
 ```bash
@@ -55,13 +57,13 @@ Test the **whereis API** with an authorization header. Use test key `eagle1` to 
 curl http://localhost:8037/v0/whereis/eg1-012301230123 --header 'Authorization: Bearer eagle1'
 ```
 
-#### Performance Benchmark (Optional)
+### Performance benchmark (optional)
 Benchmark API performance using ApacheBench:
 ```bash
 ab -n1000 -c200 localhost:8037/v0/status/eg1-012301230123
 ```
 
-Example Output:
+Example output:
 ```
 Requests per second:    3346.18 [#/sec] (mean)
 Time per request:       149.424 [ms] (mean)
@@ -71,7 +73,7 @@ Transfer rate:          1212.34 [Kbytes/sec] received
 
 ---
 
-## Step 3: Post-Deployment Configuration
+## Step 3: Post-deployment configuration
 
 ### Configuration files
 ```
@@ -92,7 +94,7 @@ source-api-keys.env (needs modification)
     - Logistics source API keys
 ```
 
-### Secure Passwords
+### Secure passwords
 Change the default database passwords (`_CHANGEME_`) for enhanced security.
 
 1.  **Change database passwords**
@@ -117,7 +119,7 @@ Change the default database passwords (`_CHANGEME_`) for enhanced security.
     make update
     ```
 
-### Configure API Keys
+### Configure API keys
 
 There are two types of API keys:
 
