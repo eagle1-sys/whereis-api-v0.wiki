@@ -127,18 +127,18 @@ There are two types of API keys:
 
 2. **WHEREIS_API_KEY:** These keys are used to access the your own whereis API serivce. You can create any unique keys to use. By default, `eagle1` is the demo key for accessing the two preloaded sample tracking numbers.
 
-To create a new whereis_api_key to retrieve real tracking numbers, replace the placeholder `sk-WHEREISKEY`.
+   To create a new whereis_api_key to retrieve real tracking numbers, replace the placeholder `sk-WHEREISKEY`.
 
-```bash
-docker exec whereis-postgres psql -U postgres -d whereis -c \
-    "INSERT INTO whereis_schema.tokens (id, user_id)
-    VALUES ('sk-WHEREISKEY', 'ui_app');"
-```
+   ```bash
+   docker exec whereis-postgres psql -U postgres -d whereis -c \
+       "INSERT INTO whereis_schema.tokens (id, user_id)
+       VALUES ('sk-WHEREISKEY', 'ui_app');"
+   ```
 
-Modify **docker-compose.yaml**
-```
-WHEREIS_API_KEY: sk-WHEREISKEY
-```
+   Modify **docker-compose.yaml**
+   ```yaml
+   WHEREIS_API_KEY: sk-WHEREISKEY
+   ```
 
 After modification, redeploy the API:
 
