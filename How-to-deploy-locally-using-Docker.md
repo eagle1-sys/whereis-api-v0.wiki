@@ -127,7 +127,7 @@ There are two types of API keys:
 
 To create a new whereis_api_key to retrieve real tracking numbers, replace the placeholder.
 
-```
+```bash
 docker exec whereis-postgres psql -U postgres -d whereis -c \
     "INSERT INTO whereis_schema.tokens (id, user_id)
     VALUES ('sk-MYSECRETEKEY', 'ui_app');"
@@ -143,6 +143,12 @@ make update
 
 ```bash
 make test
+```
+
+### Example: Access real tracking numbers
+
+```bash
+curl http://localhost:8037/v0/whereis/fdx-123412341234 --header 'Authorization: Bearer sk-MYSECRETEKEY'
 ```
 
 ---
