@@ -22,13 +22,13 @@ postgres               Up ... (healthy)   0.0.0.0:5432->5432/tcp   pg-whereis
 
 ## Step 1: Setup two containers
 
-### 1. Get the code
+### Get the code
 ```bash
 git clone https://github.com/eagle1-sys/whereis-api-v0
 cd whereis-api-v0
 ```
 
-### 2. Generate configuration, build docker image, and start services 
+### Generate configuration, build docker image, and start services 
 ```bash
 make whereis
 ```
