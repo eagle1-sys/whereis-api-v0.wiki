@@ -1,6 +1,4 @@
-# Data Mapping Optimization Documentation
-
-## Overview
+# Overview
 
 The Eagle1 whereis-api-v0 implements a sophisticated two-stage data mapping optimization process to convert carrier-specific tracking data into standardized, developer-friendly API responses. This process goes beyond simple data mapping to provide enhanced location information and complete event timelines.
 
@@ -100,11 +98,11 @@ The mapping process is transparent to API consumers - they receive:
 - Optimized location information
 - Standardized response format
 
-## Future Enhancements
+## Discussions
 
-- **Issue #171**: Generate missing major events
-- **Issue #179**: Explore AI LLM integration for enhanced mapping
-- **Issue #180**: Implement 3 versions of data service for different use cases
+- **Issue [#171](https://github.com/eagle1-sys/whereis-api-v0/issues/171)**: Generate missing major events
+- **Issue [#179](https://github.com/eagle1-sys/whereis-api-v0/issues/179)**: Explore AI LLM integration for enhanced mapping
+- **Issue [#180](https://github.com/eagle1-sys/whereis-api-v0/issues/180)**: Implement 3 versions of data service for different use cases
 
 ---
 
