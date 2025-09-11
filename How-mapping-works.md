@@ -1,6 +1,6 @@
 # How Mapping Works
 
-This document explains how the Eagle1 whereis-api transforms raw carrier data into standardized, developer-friendly API responses. The mapping system is the core component that enables consistent tracking information across different logistics providers.
+This document explains how the Eagle1 Whereis API transforms raw carrier data into standardized, developer-friendly API responses. The mapping system is the core component that enables consistent tracking information across different logistics providers.
 
 ## Overview
 
@@ -76,23 +76,40 @@ For each carrier event:
 3. **Normalize format**: Consistent field names and data types
 4. **Generate event ID**: Unique identifier based on tracking ID, timestamp, and status
 
-### 3. Entity Construction
+### 3. Entity and Events Construction
 ```typescript
-const entity: Entity = {
-  uuid: "eg1_" + crypto.randomUUID(),
-  id: "fdx-888877776666",
-  type: "waybill",
-  events: [/* array of standardized events */],
-  extra: {
-    origin: "San Francisco CA United States",
-    destination: "Hong Kong SAR, China"
-  }
+{
+  "entity": {
+    "id": "fdx-888877776666",
+    "type": "waybill",
+    "uuid": "eg1_7e3f6f06-2710-4225-8067-62bebfc4x45c",
+    "createdAt": "2024-11-11T14:16:48-06:00",
+    "additional": {
+      "origin": "San Francisco CA United States",
+      "destination": "CENTRAL  Hong Kong SAR, China"
+    }
+  },
+  "events": [{
+    "status": 3000,
+    "what": "Transport Bill Created",
+    "whom": "FedEx",
+    "when": "2024-11-11T14:16:48-06:00",
+    "where": "Customer location",
+    "notes": "Shipment information sent to FedEx",
+    "additional": {
+      "trackingNum": "888877776666",
+      "operatorCode": "fdx",
+      "dataProvider": "FedEx",
+      "updateMethod": "manual-pull",
+      "updatedAt": "2025-02-20T12:23:43.892Z"
+    }
+  }]
 }
 ```
 
 ## Standard Status Codes
 
-Eagle1 uses a hierarchical status code system:
+Eagle1 uses a standard [status code system](https://github.com/eagle1-sys/whereis-api-v0/blob/jduan00-patch-1/metadata/status-codes.jsonc):
 
 | Range | Category | Examples |
 |-------|----------|----------|
@@ -147,7 +164,7 @@ The mapping system handles various error scenarios:
 
 ## Configuration
 
-Key configuration parameters:
+Key configuration [default parameters](https://github.com/eagle1-sys/whereis-api-v0/blob/jduan00-patch-1/config.ts):
 
 ```typescript
 // FedEx Configuration
