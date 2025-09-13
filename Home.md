@@ -12,6 +12,6 @@
 
 # How-to
 - [Local DEV deployment using docker](/eagle1-sys/whereis-api-v0/wiki/How%E2%80%90to:-Local-DEV-deployment-using-docker)
-- [Eagle1 Whereis API testing](/eagle1-sys/whereis-api-v0/wiki/Howto:-Eagle1-whereis-API-testing)
+- [Eagle1 Whereis API testing](/eagle1-sys/whereis-api-v0/wiki/How%E2%80%90to:-Eagle1-whereis-API-testing)
 
 
