@@ -1,5 +1,7 @@
 # Intro
 - [Eagle1 Whereis API GitHub Repo](https://github.com/eagle1-sys/whereis-api-v0)
+- [DeepWiki code analysis and summary](https://deepwiki.com/eagle1-sys/whereis-api-v0)
+- [Release roadmap](https://github.com/eagle1-sys/whereis-api-v0/discussions/97)
 
 
 # Design
