@@ -3,8 +3,8 @@
 
 
 # Design
-- [Data dapping from the logistics sources](/eagle1-sys/whereis-api-v0/wiki/How-mapping-works)
-- [Data dapping optimization](/eagle1-sys/whereis-api-v0/wiki/Whereis-API-Data-Mapping-Optimization)
+- [Data mapping from the logistics sources](/eagle1-sys/whereis-api-v0/wiki/How-mapping-works)
+- [Data mapping optimization](/eagle1-sys/whereis-api-v0/wiki/Whereis-API-Data-Mapping-Optimization)
 
 
 # How-to
