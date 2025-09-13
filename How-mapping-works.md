@@ -1,4 +1,4 @@
-# How Mapping Works
+# Data Mapping From Logistics Sources
 
 This document explains how the Eagle1 Whereis API transforms raw carrier data into standardized, developer-friendly API responses. The mapping system is the core component that enables consistent tracking information across different logistics providers.
 
