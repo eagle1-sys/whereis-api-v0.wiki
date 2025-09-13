@@ -173,13 +173,15 @@ if (remark.startsWith("快件途经")) {
 
 **FedEx - Missing 3100 Events**:
 - **Detection Logic**: Checks if events progress beyond 3100 without including a 3100 event
-- **Base Event Selection**: Identifies first 3001 event after pickup-related events
+- **Base Event Selection**: Identifies first 3001-04 event after pickup-related events
 - **Timing**: Creates supplement event 1 millisecond before base event
 
 **SF Express - Missing 3400 Events**:
 - **Detection Logic**: Identifies customs scenarios (3350) followed by progression events without 3400
 - **Smart Targeting**: Focuses on events with status codes [3004, 3250, 3450, 3500]
 - **Intelligent Placement**: Inserts supplement event at logical timeline position
+
+Reference: [Issue 171](https://github.com/eagle1-sys/whereis-api-v0/issues/171)
 
 ### 2. Location Enhancement
 
