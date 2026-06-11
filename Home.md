@@ -1,6 +1,6 @@
 # Docs for Developers
 - [Eagle1 Whereis API GitHub Repo](https://github.com/eagle1-sys/whereis-api-v0)
-- [OpenAPI based documentation](https://api.eg1.io/v0/openapi.html)
+- [API documentation based on OpenAPI 3.x specs](https://api.eg1.io/v0/openapi.html)
 - [DeepWiki code analysis and summary](https://deepwiki.com/eagle1-sys/whereis-api-v0), [API reference](https://deepwiki.com/search/please-write-an-easy-to-unders_77ed8ed7-ec96-421c-aa7f-7887b1f25e4f)
 - [Release roadmap](https://github.com/eagle1-sys/whereis-api-v0/discussions/97)
 
