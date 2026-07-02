@@ -3,19 +3,17 @@ This quick-start guide details how to establish a local development (DEV) enviro
 
 
 ## Quickstart
-- Start the PostgreSQL container on port **5432**.  
-- Create the **whereis** database and grant access to **`whereis_user`**.  
+- By default, we use SQLite as the local database. Very easy. 
 - Start the **Whereis API** container on port **8037**.  
 - Preload the database with two built‑in sample tracking numbers:
   - `eg1-012301230123`
   - `eg1-123412341234`
 
-You'll have two healthy containers:
+You'll have one healthy container:
 
 ```
 IMAGE                  STATUS             PORTS                    NAMES
 local/whereis-api-v0   Up ... (healthy)   0.0.0.0:8037->8037/tcp   whereis-api-v0
-postgres               Up ... (healthy)   0.0.0.0:5432->5432/tcp   pg-whereis
 ```
 
 ---
@@ -75,8 +73,6 @@ Transfer rate:          1613.88 [Kbytes/sec] received
 
 ## Step 3: Post-deployment configuration
 
-By default, we use SQLite as the local database. Very easy.
-
 ### Configuration files
 ```
 docker-compose.yaml (needs modification)
@@ -94,30 +90,9 @@ config.ts (do not modify)
     - Application default configuration
 ```
 
-### Optional, if using postgres as the database
-Change the default database passwords (`_CHANGEME_`) for enhanced security.
+---
 
-1.  **Change database passwords**
-    
-    Change **whereis_user** password, replacing the placeholder with your chosen password:
-    ```bash
-    docker exec -it whereis-postgres psql -U postgres -c "ALTER USER whereis_user WITH PASSWORD 'YOUR_DB_PASSWORD';"
-    ```
 
-    Change **postgres** superuser password, replacing the placeholder with your chosen password:
-    ```bash
-    docker exec -it whereis-postgres psql -U postgres -c "ALTER USER postgres WITH PASSWORD 'YOUR_POSTGRES_PASSWORD';"
-    ```
-
-2.  **Update config files**
-
-    Modify `docker-compose.yaml` to reflect these new `POSTGRES_PASSWORD` and `DB_PASSWORD` values.
-
-3.  **Redeploy both containers**
-
-    ```bash
-    make update
-    ```
 
 ### Configure API keys
 
@@ -166,5 +141,38 @@ curl http://localhost:8037/v0/whereis/fdx-123412341234 \
      --header 'Authorization: Bearer sk-MYSECRETEKEY'
 ```
 
-
 That is it. Enjoy!
+
+---
+
+## Optional: Use postgres as the database
+
+```bash
+make whereis DB_TYPE=postgres
+```
+
+Change the default database passwords (`_CHANGEME_`) for enhanced security.
+
+1.  **Change database passwords**
+    
+    Change **whereis_user** password, replacing the placeholder with your chosen password:
+    ```bash
+    docker exec -it whereis-postgres psql -U postgres -c "ALTER USER whereis_user WITH PASSWORD 'YOUR_DB_PASSWORD';"
+    ```
+
+    Change **postgres** superuser password, replacing the placeholder with your chosen password:
+    ```bash
+    docker exec -it whereis-postgres psql -U postgres -c "ALTER USER postgres WITH PASSWORD 'YOUR_POSTGRES_PASSWORD';"
+    ```
+
+2.  **Update config files**
+
+    Modify `docker-compose.yaml` to reflect these new `POSTGRES_PASSWORD` and `DB_PASSWORD` values.
+
+3.  **Redeploy both containers**
+
+    ```bash
+    make update DB_TYPE=postgres
+    ```
+
+
