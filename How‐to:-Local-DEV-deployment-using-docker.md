@@ -1,5 +1,5 @@
 # Overview
-This guide details how to establish a local development (DEV) environment for the `whereis-api-v0` project using Docker containers. Designed for developers using Mac and Linux with Docker already installed, this guide focuses on a fresh deployment, requiring minimal initial setup. It just works.
+This quick-start guide details how to establish a local development (DEV) environment for the `whereis-api-v0` project using Docker containers. Designed for developers using Mac and Linux with Docker already installed, this guide focuses on a fresh deployment, requiring minimal initial setup. It just works.
 
 
 ## Quickstart
@@ -63,38 +63,38 @@ Benchmark API performance using ApacheBench:
 ab -n1000 -c200 localhost:8037/v0/status/eg1-012301230123
 ```
 
-Example output:
+Example output on a Apple Macbook Air M5 (2 Core, 2GB for docker):
 ```
-Requests per second:    3346.18 [#/sec] (mean)
-Time per request:       149.424 [ms] (mean)
-Time per request:       0.299 [ms] (mean, across all concurrent requests)
-Transfer rate:          1212.34 [Kbytes/sec] received
+Requests per second:    4466.52 [#/sec] (mean)
+Time per request:       44.778 [ms] (mean)
+Time per request:       0.224 [ms] (mean, across all concurrent requests)
+Transfer rate:          1613.88 [Kbytes/sec] received
 ```
 
 ---
 
 ## Step 3: Post-deployment configuration
 
+By default, we use SQLite as the local database. Very easy.
+
 ### Configuration files
 ```
-config.ts (do not modify)
-    - Application default configuration
+docker-compose.yaml (needs modification)
+    - APP_PORT
+    - APP_ENV
+    - WHEREIS_API_KEY
+
+source-api-keys.env (needs modification)
+    - Logistics source API keys
 
 Dockerfile (rarely modified)
     - APP_PORT
 
-docker-compose.yaml (most likely to be modified)
-    - APP_PORT
-    - APP_ENV
-    - WHEREIS_API_KEY
-    - Database configuration, including passwords
-    - Miscellaneous
-
-source-api-keys.env (needs modification)
-    - Logistics source API keys
+config.ts (do not modify)
+    - Application default configuration
 ```
 
-### Secure passwords
+### Optional, if using postgres as the database
 Change the default database passwords (`_CHANGEME_`) for enhanced security.
 
 1.  **Change database passwords**
@@ -130,9 +130,12 @@ There are two types of API keys:
    To create a new whereis_api_key to retrieve real tracking numbers, replace the placeholder `sk-WHEREISKEY`.
 
    ```bash
-   docker exec whereis-postgres psql -U postgres -d whereis -c \
-       "INSERT INTO whereis_schema.tokens (id, user_id)
-       VALUES ('sk-WHEREISKEY', 'ui_app');"
+
+   # System to generate a random key for you
+   make api-key 
+
+   # Set a specific key
+   make api-key ARGS="--user=new --key=sk-WHEREISKEY"
    ```
 
    Modify **docker-compose.yaml**
