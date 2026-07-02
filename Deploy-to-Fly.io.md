@@ -62,9 +62,9 @@ fly ssh console -s -u deno -C 'deno list'
 fly ssh console -s -C 'ps -u deno -f'
 ```
 
-### 5. Create API Keys
+### 5. Create Whereis API Keys
 
-Generate API keys for different users directly from the console:
+Generate any Whereis API keys so you or other users can use this service
 ```bash
 # To get a random key generated
 fly ssh console -s -u deno -C "deno task api_key"
@@ -73,7 +73,7 @@ fly ssh console -s -u deno -C "deno task api_key"
 fly ssh console -s -u deno -C "deno task api_key --user=old --key=sk-MY_OLD_KEY"
 ```
 
-### 6. Add Source API Keys
+### 6. Add Logistics Source API Keys
 
 Import external API keys securely using fly secrets:
 ```bash
@@ -101,24 +101,23 @@ curl https://whereis-api-v0-example.fly.dev/v0/whereis/fdx-872515813308 \
 **Grafana Setup:** 
 1. Configure Grafana variables for logging: `GRAFANA_URL`, `GRAFANA_USER`, and `GRAFANA_API_KEY`. 
 
-Example in `fly.toml`:
-```
-[env]
-  APP_ENV = "prod"
-  DB_TYPE = "sqlite"
-  WHEREIS_API_URL = "https://whereis-api-v0-example.fly.dev"
-  TINI_SUBREAPER = true
-  APP_PULL_INTERVAL = 10
-  GRAFANA_URL = "https://logs-prod-001.grafana.net/"
-```
+   Example in `fly.toml`:
+   ```
+   [env]
+     APP_ENV = "prod"
+     DB_TYPE = "sqlite"
+     WHEREIS_API_URL = "https://whereis-api-v0-example.fly.dev"
+     TINI_SUBREAPER = true
+     APP_PULL_INTERVAL = 10
+     GRAFANA_URL = "https://logs-prod-001.grafana.net/"
+   ```
 
-Set these as secretes in fly.io (use cmd or with fly.io web dashboard)
-`GRAFANA_USER`
-`GRAFANA_API_KEY`
+   In Fly.io, set the following as secrets:
 
-2. On Grafana, make sure the API key has "logs:write" access.
+   - `GRAFANA_USER`
+   - `GRAFANA_API_KEY`
 
-3. Scan logs for warnings like: ```warn `${whereIsAPI("data_monitor")} Entity ${entity.id} is missing major status: ${status}`,```
+2. On Grafana online dashboard, make sure the API key has "logs:write" access.
 
 
 ## Known Issues
