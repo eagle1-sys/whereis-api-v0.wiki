@@ -1,15 +1,14 @@
 # Overview
-This quick-start guide details how to establish a local development (DEV) environment for the `whereis-api-v0` project using Docker containers. Designed for developers using Mac and Linux with Docker already installed, this guide focuses on a fresh deployment, requiring minimal initial setup. It just works.
-
+Welcome to the `whereis-api-v0` project! This quick-start guide is your fast track to setting up a local development (DEV) environment using Docker containers. Designed for Mac and Linux folks who already have Docker installed, this guide is all about a fresh, frictionless deployment. Less setup, more coding. It just works!
 
 ## Quickstart
-- By default, we use SQLite as the local database. Very easy. 
-- Start the **Whereis API** container on port **8037**.  
-- Preload the database with two built‑in sample tracking numbers:
+- By default, we keep things super simple with SQLite as the local database. 
+- We'll start the **Whereis API** container on port **8037**.  
+- To make life easier, the database comes preloaded with two built‑in sample tracking numbers:
   - `eg1-012301230123`
   - `eg1-123412341234`
 
-You'll have one healthy container:
+When the dust settles, you'll have one happy, healthy container:
 
 ```
 IMAGE                  STATUS             PORTS                    NAMES
@@ -18,50 +17,50 @@ local/whereis-api-v0   Up ... (healthy)   0.0.0.0:8037->8037/tcp   whereis-api-v
 
 ---
 
-## Step 1: Setup two containers
+## Step 1: Fire Up Your Environment
 
-### Get the code
+### Grab the code
 ```bash
 git clone https://github.com/eagle1-sys/whereis-api-v0
 cd whereis-api-v0
 ```
 
-### Generate configuration, build docker image, and start services 
+### Generate configs, build the image, and start the engine
 ```bash
 make whereis
 ```
 
-Optional
+Curious about what else you can do?
 ```bash
 make help
 ```
 
 ---
 
-## Step 2: Verify local deployment
+## Step 2: Kick the Tires (Verify Deployment)
 
-Verify application health and database connection. Expect a 200 OK status.
+Let's make sure the application is healthy and talking to the database. You should expect a friendly `200 OK` status.
 ```bash
 curl -I http://localhost:8037/app-health
 ```
 
-Test the **status API** with a built-in sample tracking ID.
+Test the **status API** using one of our built-in sample tracking IDs:
 ```bash
 curl http://localhost:8037/v0/status/eg1-012301230123
 ```
 
-Test the **Whereis API** with an authorization header. Use test key `eagle1` to ensure authenticated requests are handled.
+Test the **Whereis API** with an authorization header. Use our handy test key `eagle1` to make sure authenticated requests are working smoothly:
 ```bash
 curl http://localhost:8037/v0/whereis/eg1-012301230123 --header 'Authorization: Bearer eagle1'
 ```
 
-### Performance benchmark (optional)
-Benchmark API performance using ApacheBench:
+### Need for Speed? (Optional Benchmark)
+Want to see how fast it goes? Benchmark the API performance using ApacheBench:
 ```bash
 ab -n1000 -c200 localhost:8037/v0/status/eg1-012301230123
 ```
 
-Example output on a Apple Macbook Air M5 (2 Core, 2GB for docker):
+Example output on an Apple Macbook Air M5 (2 Core, 2GB for docker):
 ```
 Requests per second:    4466.52 [#/sec] (mean)
 Time per request:       44.778 [ms] (mean)
@@ -71,9 +70,10 @@ Transfer rate:          1613.88 [Kbytes/sec] received
 
 ---
 
-## Step 3: Post-deployment configuration
+## Step 3: Tweak the Settings (Post-deployment)
 
-### Configuration files
+### The Configuration Files
+Here's a quick cheat sheet for what files do what:
 ```
 docker-compose.yaml (needs modification)
     - APP_PORT
@@ -92,33 +92,30 @@ config.ts (do not modify)
 
 ---
 
+### The Keys to the Castle (API Keys)
 
+There are two types of API keys you'll need to know about:
 
-### Configure API keys
+1. **SOURCE_API_KEY:** These are the keys required to fetch data from logistics sources (like FedEx). You'll need to grab these directly from the providers. Pop open the `source-api-keys.env` file to set your `FDX` and `SFEX` API keys.
 
-There are two types of API keys:
+2. **WHEREIS_API_KEY:** These keys guard your own Whereis API service. You can create any unique keys you like! By default, `eagle1` acts as a demo key for checking those two preloaded sample tracking numbers.
 
-1. **SOURCE_API_KEY:** Required to access the logistics sources, such as FedEx. You must obtain these keys directly from the sources. Edit the `source-api-keys.env` file to set e.g. `FDX` and `SFEX` API keys.
-
-2. **WHEREIS_API_KEY:** These keys are used to access the your own Whereis API serivce. You can create any unique keys to use. By default, `eagle1` is the demo key for accessing the two preloaded sample tracking numbers.
-
-   To create a new whereis_api_key to retrieve real tracking numbers, replace the placeholder `sk-WHEREISKEY`.
+   Want to create a new `WHEREIS_API_KEY` to retrieve real tracking numbers? Replace the placeholder `sk-WHEREISKEY` below:
 
    ```bash
-
-   # System to generate a random key for you
+   # Let the system generate a random key for you
    make api-key 
 
-   # Set a specific key
+   # Or, set a specific key yourself
    make api-key ARGS="--user=new --key=sk-WHEREISKEY"
    ```
 
-   Modify **docker-compose.yaml**
+   Then, update your **docker-compose.yaml**:
    ```yaml
    WHEREIS_API_KEY: sk-WHEREISKEY
    ```
 
-After modification, redeploy the API:
+Whenever you tweak these settings, give the API a quick redeploy:
 
 ```bash
 make update
@@ -126,53 +123,52 @@ make update
 
 ---
 
-## Testing
-Built-in unit tests
+## Testing Time
+Run the built-in unit tests to ensure everything is humming along perfectly:
 
 ```bash
 make test
 ```
 
-
-### Access real tracking numbers as an example
+### Try accessing a real tracking number
 
 ```bash
 curl http://localhost:8037/v0/whereis/fdx-123412341234 \
      --header 'Authorization: Bearer sk-MYSECRETEKEY'
 ```
 
-That is it. Enjoy!
+And that's a wrap! Enjoy your shiny new API.
 
 ---
 
-## Optional: Use postgres as the database
+## Feeling Adventurous? Use Postgres
+
+If SQLite isn't enough for you, you can easily swap over to Postgres. 
 
 ```bash
 make whereis DB_TYPE=postgres
 ```
 
-Change the default database passwords (`_CHANGEME_`) for enhanced security.
+Make sure to change the default database passwords (`_CHANGEME_`) to keep things secure!
 
-1.  **Change database passwords**
-    
-    Change **whereis_user** password, replacing the placeholder with your chosen password:
+1.  **Change those passwords!**
+
+    Update the **whereis_user** password (replace `YOUR_DB_PASSWORD` with a real password):
     ```bash
     docker exec -it whereis-postgres psql -U postgres -c "ALTER USER whereis_user WITH PASSWORD 'YOUR_DB_PASSWORD';"
     ```
 
-    Change **postgres** superuser password, replacing the placeholder with your chosen password:
+    Update the **postgres** superuser password (replace `YOUR_POSTGRES_PASSWORD` with a real password):
     ```bash
     docker exec -it whereis-postgres psql -U postgres -c "ALTER USER postgres WITH PASSWORD 'YOUR_POSTGRES_PASSWORD';"
     ```
 
-2.  **Update config files**
+2.  **Update your config files**
 
-    Modify `docker-compose.yaml` to reflect these new `POSTGRES_PASSWORD` and `DB_PASSWORD` values.
+    Modify `docker-compose.yaml` so the `POSTGRES_PASSWORD` and `DB_PASSWORD` values match what you just set.
 
 3.  **Redeploy both containers**
 
     ```bash
     make update DB_TYPE=postgres
     ```
-
-
