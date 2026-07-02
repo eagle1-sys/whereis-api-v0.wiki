@@ -1,6 +1,4 @@
-# Howto: Eagle1 whereis API testing
-
-## Overview
+# Overview
 
 The tests folder in the project contains a comprehensive suite of unit and integration tests designed to ensure the reliability and correctness of various components of the API. These tests cover different aspects of the system, including token retrieval, event fetching, route retrieval, and API endpoint functionality for multiple carriers such as FedEx and SF Express.
 
