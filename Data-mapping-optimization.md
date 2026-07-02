@@ -2,40 +2,40 @@
 
 ## Executive Summary
 
-The Eagle1 whereis-api-v0 implements an advanced two-stage data transformation system that converts carrier-specific tracking data into standardized, developer-friendly responses. This system goes beyond simple field mapping by incorporating intelligent optimization to enhance data completeness and accuracy.
+The Eagle1 whereis-api-v0 uses an advanced two-stage process to convert carrier tracking data into standardized, developer-friendly responses. Instead of relying on simple field mapping, this system uses intelligent optimization to ensure data is complete and accurate.
 
 ## Architecture Overview
 
 ### Core Philosophy
-- **Beyond Simple Mapping**: Transform raw carrier data into meaningful, standardized information
-- **Developer-Centric**: Provide consistent, easy-to-understand API responses  
-- **Continuous Improvement**: Mapping rules evolve based on real-world data patterns
+- Beyond Simple Mapping: Transform raw carrier data into clear, standardized information.
+- Developer-Centric: Provide consistent API responses that are easy to understand.
+- Continuous Improvement: Update mapping rules based on real-world data patterns.
 
 ### Two-Stage Optimization Process
 
 #### Stage 1: Rule-Based Status Code Mapping
-Converts carrier-specific events to standardized Eagle1 status codes using sophisticated mapping logic that considers multiple contextual factors.
+Converts carrier-specific events into standardized Eagle1 status codes using mapping logic based on multiple contextual factors.
 
 #### Stage 2: AI-Powered Data Enhancement
-- **Missing Event Generation**: Automatically fills gaps in tracking timelines (e.g., missing 3100 events for FedEx, 3400 events for SF Express)
-- **Location Optimization**: Enhances geographical and facility information, particularly for SF Express shipments
-- **Data Quality Improvement**: Ensures comprehensive shipment visibility
+- Missing Event Generation: Automatically fills gaps in tracking timelines (e.g., missing 3100 events for FedEx, or 3400 events for SF Express).
+- Location Optimization: Improves geographical and facility information, especially for SF Express shipments.
+- Data Quality Improvement: Ensures comprehensive shipment visibility.
 
 ## Implementation Details
 
 ### FedEx Integration (`operators/fdx.ts`)
 
-**Data Source**: FedEx API `scanEvents` array  
-**Processing Order**: Reverse chronological (latest events first, then reversed)
+Data Source: FedEx API `scanEvents` array  
+Processing Order: Reverse chronological (latest events first, then reversed)
 
-**Key Decision Factors**:
+Key Decision Factors:
 1. `derivedStatusCode` - High-level status category (IN, IT, CD, PU, DL, DE, CA)
 2. `eventType` - Specific event classification (OC, DR, DP, AR, IT, etc.)
-3. `locationType` - Facility type context (ORIGIN_FEDEX_FACILITY, SORT_FACILITY, etc.)
-4. `eventDescription` - Textual event details for pattern matching
+3. `locationType` - Facility type (ORIGIN_FEDEX_FACILITY, SORT_FACILITY, etc.)
+4. `eventDescription` - Text details used for pattern matching
 5. `exceptionCode` - Special handling for exceptions (e.g., code "67")
 
-**Status Code Translation Logic** (from actual implementation):
+Status Code Translation Logic (from actual implementation):
 
 ```typescript
 // Example of complex mapping logic
@@ -43,7 +43,7 @@ IT: {
   DP: function(entity, sourceData): number {
     const locationType = sourceData.locationType as string;
     const eventDescription = sourceData.eventDescription as string;
-    
+
     if (locationType === "ORIGIN_FEDEX_FACILITY") {
       return 3100; // Received by Carrier
     }
@@ -55,23 +55,23 @@ IT: {
 }
 ```
 
-**AI-Powered Missing Event Generation**:
-- **Missing 3100 Detection**: `isMissing3100()` checks if "Received by Carrier" event is missing
-- **Base Event Identification**: `get3100BaseEvent()` finds the appropriate base event (status 3001)
-- **Supplement Event Creation**: `createSupplementEvent()` generates missing events with system attribution
+AI-Powered Missing Event Generation:
+- Missing 3100 Detection: `isMissing3100()` checks if the "Received by Carrier" event is missing.
+- Base Event Identification: `get3100BaseEvent()` finds the appropriate base event (status 3001).
+- Supplement Event Creation: `createSupplementEvent()` generates missing events and attributes them to the system.
 
 ### SF Express Integration (`operators/sfex.ts`)
 
-**Data Source**: SF Express API `routes` array  
-**Processing Order**: Chronological event sequence
+Data Source: SF Express API `routes` array  
+Processing Order: Chronological event sequence
 
-**Key Decision Factors**:
+Key Decision Factors:
 1. `secondaryStatusCode` - Primary status identifier (101, 201, 204, 205, 301, etc.)
 2. `opCode` - Operation code (30, 31, 36, 50, 54, etc.)
-3. `remark` - Chinese language descriptions with pattern matching
+3. `remark` - Chinese descriptions used for pattern matching
 4. `secondaryStatusName` - Status descriptions for customs processing
 
-**Complex Mapping Example** (from actual implementation):
+Complex Mapping Example (from actual implementation):
 
 ```typescript
 "201": function(entity, sourceData): number {
@@ -82,26 +82,26 @@ IT: {
     "105": 3250, // In-Transit
     "106": 3300, // Arrived At Destination
   };
-  
+
   const remark = sourceData["remark"] as string;
   if (/完成分拣/.test(remark)) {
     return 3003; // Scanned, In-Transit
   } else if (/快件离开/.test(remark)) {
     return 3004; // Departed, In-Transit
   }
-  
+
   return map[sourceData["opCode"] as string] ?? 3001;
 }
 ```
 
-**AI-Powered Customs Enhancement**:
-- **Missing 3400 Detection**: `isMissing3400()` identifies missing "Import Released" events
-- **Smart Base Event Selection**: `get3400BaseEvent()` finds events after customs processing (3350)
-- **Intelligent Timing**: Supplements events 1 second before the base event
+AI-Powered Customs Enhancement:
+- Missing 3400 Detection: `isMissing3400()` identifies missing "Import Released" events.
+- Smart Base Event Selection: `get3400BaseEvent()` finds events that occur after customs processing (3350).
+- Intelligent Timing: Inserts supplemented events 1 second before the base event.
 
 ### Location Optimization (SF Express Focus)
 
-**Location Processing Logic**:
+Location Processing Logic:
 ```typescript
 // Location enhancement example
 const remark: string = (route["remark"] as string).trim();
@@ -112,10 +112,10 @@ if (remark.startsWith("快件途经")) {
 }
 ```
 
-**Optimization Benefits**:
-- Standardizes Chinese location descriptions
-- Extracts meaningful location information from remarks
-- Provides consistent geographical context
+Optimization Benefits:
+- Standardizes Chinese location descriptions.
+- Extracts meaningful location details from remarks.
+- Provides consistent geographical context.
 
 ## Complete Status Code Mapping Tables
 
@@ -171,71 +171,71 @@ if (remark.startsWith("快件途经")) {
 
 ### 1. Missing Event Generation
 
-**FedEx - Missing 3100 Events**:
-- **Detection Logic**: Checks if events progress beyond 3100 without including a 3100 event
-- **Base Event Selection**: Identifies first 3001-04 event after pickup-related events
-- **Timing**: Creates supplement event 1 millisecond before base event
+FedEx - Missing 3100 Events:
+- Detection: Checks if events progress past 3100 without a 3100 event being logged.
+- Base Event Selection: Identifies the first 3001-04 event after pickup.
+- Timing: Creates a supplement event 1 millisecond before the base event.
 
-**SF Express - Missing 3400 Events**:
-- **Detection Logic**: Identifies customs scenarios (3350) followed by progression events without 3400
-- **Smart Targeting**: Focuses on events with status codes [3004, 3250, 3450, 3500]
-- **Intelligent Placement**: Inserts supplement event at logical timeline position
+SF Express - Missing 3400 Events:
+- Detection: Finds customs events (3350) that are followed by progression events but lack a 3400 event.
+- Smart Targeting: Focuses on status codes like [3004, 3250, 3450, 3500].
+- Intelligent Placement: Inserts the supplement event at the most logical point in the timeline.
 
 Reference: [Issue 171](https://github.com/eagle1-sys/whereis-api-v0/issues/171)
 
 ### 2. Location Enhancement
 
-**SF Express Specific Optimizations**:
-- **Chinese Text Processing**: Extracts meaningful location from Chinese remarks
-- **Pattern Recognition**: Identifies "快件途经" (package via) patterns
-- **Fallback Logic**: Uses `acceptAddress` when remarks don't contain location patterns
+SF Express Specific Optimizations:
+- Chinese Text Processing: Extracts useful location data from Chinese remarks.
+- Pattern Recognition: Identifies "快件途经" (package via) patterns.
+- Fallback Logic: Uses `acceptAddress` if remarks do not contain recognized location patterns.
 
-**Reference**: [SF Express Location Optimization Issue #32](https://github.com/eagle1-sys/whereis-api-v0/issues/32)
+Reference: [SF Express Location Optimization Issue #32](https://github.com/eagle1-sys/whereis-api-v0/issues/32)
 
 ## Benefits and Impact
 
 ### For Developers
-- **Unified API Response**: Consistent status codes across all carriers
-- **Complete Timeline Coverage**: No missing critical events
-- **Enhanced Location Data**: Clear, standardized facility information
-- **Predictable Data Structure**: Reliable response format
+- Unified API Response: Uses consistent status codes across all carriers.
+- Complete Timeline Coverage: Ensures no critical events are missing.
+- Enhanced Location Data: Provides clear and standardized facility information.
+- Predictable Data Structure: Offers a reliable and expected response format.
 
 ### For End Users
-- **Comprehensive Tracking**: Complete shipment journey visibility
-- **Clear Status Updates**: Meaningful event descriptions
-- **Accurate Location Information**: Enhanced geographical context
+- Comprehensive Tracking: Gives full visibility into the shipment's journey.
+- Clear Status Updates: Provides meaningful event descriptions.
+- Accurate Location Information: Adds better geographical context to updates.
 
 ## Technical Implementation Highlights
 
 ### Error Handling & Resilience
-- **Graceful Degradation**: Returns fallback status 3001 for unmapped events
-- **Exception Processing**: Specialized handling for FedEx exception codes
-- **API Error Management**: Comprehensive error handling for carrier API failures
+- Graceful Degradation: Defaults to status 3001 for any unmapped events.
+- Exception Processing: Specially handles FedEx exception codes.
+- API Error Management: Robust error handling for when carrier APIs fail.
 
 ### Performance Optimizations
-- **Efficient Mapping Algorithms**: O(1) lookup for direct mappings
-- **Minimal Processing Overhead**: Optimized supplement event generation
-- **Token Management**: Efficient FedEx API authentication with automatic renewal
+- Efficient Mapping Algorithms: Uses O(1) lookups for direct mappings.
+- Minimal Processing Overhead: Optimizes the generation of supplement events.
+- Token Management: Automatically renews FedEx API authentication efficiently.
 
 ### Data Integrity
-- **Event ID Uniqueness**: Timestamp-based event identification
-- **Chronological Sorting**: Automatic event ordering by timestamp
-- **Duplicate Prevention**: Event ID existence checking before addition
+- Event ID Uniqueness: Uses timestamps to identify events uniquely.
+- Chronological Sorting: Automatically orders events by their timestamp.
+- Duplicate Prevention: Checks if an Event ID exists before adding it.
 
 ## Future Roadmap
 
 ### Planned Enhancements
-- **[Issue #171](https://github.com/eagle1-sys/whereis-api-v0/issues/171)**: Advanced missing event generation
-- **[Issue #179](https://github.com/eagle1-sys/whereis-api-v0/issues/179)**: AI LLM integration for enhanced mapping intelligence
-- **[Issue #180](https://github.com/eagle1-sys/whereis-api-v0/issues/180)**: Multi-version data service architecture
+- [Issue #171](https://github.com/eagle1-sys/whereis-api-v0/issues/171): Improve missing event generation.
+- [Issue #179](https://github.com/eagle1-sys/whereis-api-v0/issues/179): Integrate an AI LLM to make mapping even smarter.
+- [Issue #180](https://github.com/eagle1-sys/whereis-api-v0/issues/180): Build a multi-version data service architecture.
 
 ### Continuous Improvement Process
-1. **Data Pattern Analysis**: Regular review of real-world tracking data
-2. **Mapping Rule Refinement**: Iterative improvement based on edge cases
-3. **AI Enhancement Evolution**: Progressive sophistication of optimization algorithms
+1. Data Pattern Analysis: Regularly review real-world tracking data.
+2. Mapping Rule Refinement: Iterate and improve rules based on edge cases.
+3. AI Enhancement Evolution: Progressively upgrade optimization algorithms.
 
 ---
 
-This documentation demonstrates how Eagle1 transforms raw carrier tracking data into intelligent, developer-friendly responses through sophisticated rule-based mapping combined with AI-powered optimization, delivering complete shipment visibility and enhanced user experience.
+This documentation shows how Eagle1 transforms raw carrier tracking data into smart, developer-friendly responses. By combining rule-based mapping with AI optimization, the API delivers complete shipment visibility and an improved user experience.
 
 Source [reference](https://github.com/eagle1-sys/whereis-api-v0/issues/47#issuecomment-3277018246)
