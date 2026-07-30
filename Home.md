@@ -12,7 +12,7 @@
 
 
 ## Deployment
-- [Local DEV deployment using docker](/eagle1-sys/whereis-api-v0/wiki/How%E2%80%90to:-Local-DEV-deployment-using-docker)
+- [Local docker deployment](/eagle1-sys/whereis-api-v0/wiki/How%E2%80%90to:-Local-DEV-deployment-using-docker)
 - [Deploy to fly.io](https://github.com/eagle1-sys/whereis-api-v0/wiki/Deploy-to-Fly.io)
 
 
